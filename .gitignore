@@ -240,3 +240,7 @@ _Pvt_Extensions
 wServer/logic/db/*.cs
 # AIR SDK (installed locally by the AIR SDK Manager)
 /SDK/
+# Local build tools (nuget.exe, .NET 4.6 reference assemblies) and server logs
+/tools/
+# Game client (separate project, kept alongside the server)
+/NR-27.7.X13/
