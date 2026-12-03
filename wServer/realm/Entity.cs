@@ -788,6 +788,8 @@ namespace wServer.realm
             {
                 foreach (var t in state.Transitions.OfType<PlayerTextTransition>())
                     t.OnChatReceived(player, text);
+                foreach (var t in state.Transitions.OfType<logic.alloy.PlayerTextTransition>())
+                    t.OnChatReceived(this, text);
                 state = state.Parent;
             }
         }

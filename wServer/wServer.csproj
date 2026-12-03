@@ -34,6 +34,8 @@
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <BootstrapperEnabled>true</BootstrapperEnabled>
+    <!-- The imported alloy behavior library (logic\alloy) uses C# 10 syntax. -->
+    <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -276,6 +278,7 @@
     <Compile Include="logic\behaviors\Reproduce.cs" />
     <Compile Include="logic\behaviors\SetAltTexture.cs" />
     <Compile Include="logic\BehaviorDb.cs" />
+    <Compile Include="logic\alloy\**\*.cs" />
     <Compile Include="logic\behaviors\TossObject.cs" />
     <Compile Include="logic\behaviors\TransformOnDeath.cs" />
     <Compile Include="logic\behaviors\Wander.cs" />

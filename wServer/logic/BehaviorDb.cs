@@ -49,6 +49,8 @@ namespace wServer.logic
                 field.SetValue(this, null);
             }
 
+            LoadAlloyBehaviors();
+
             InitDb = null;
             _initializing = 0;
 

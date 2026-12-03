@@ -238,3 +238,5 @@ _Pvt_Extensions
 
 # Behaviors
 wServer/logic/db/*.cs
+# AIR SDK (installed locally by the AIR SDK Manager)
+/SDK/
