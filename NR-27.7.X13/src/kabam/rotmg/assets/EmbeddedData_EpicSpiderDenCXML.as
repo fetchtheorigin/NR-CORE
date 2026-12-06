@@ -1,11 +1,11 @@
 package kabam.rotmg.assets {
 import mx.core.*;
 
-[Embed(source="EmbeddedData_EpicSpiderDenCXML.dat", mimeType="application/octet-stream")]
+// Loaded at startup from the server's resources/xmls/client/EmbeddedData_EpicSpiderDenCXML.dat (see RemoteAssets); was an [Embed].
 public class EmbeddedData_EpicSpiderDenCXML extends ByteArrayAsset {
     public function EmbeddedData_EpicSpiderDenCXML() {
         super();
-        return;
+        RemoteAssets.copyBytes("xmls/client/EmbeddedData_EpicSpiderDenCXML.dat", this);
     }
 }
 }

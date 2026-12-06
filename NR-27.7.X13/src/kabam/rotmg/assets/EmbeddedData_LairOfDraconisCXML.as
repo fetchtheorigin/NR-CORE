@@ -1,11 +1,11 @@
 package kabam.rotmg.assets {
 import mx.core.*;
 
-[Embed(source="EmbeddedData_LairOfDraconisCXML.dat", mimeType="application/octet-stream")]
+// Loaded at startup from the server's resources/xmls/client/EmbeddedData_LairOfDraconisCXML.dat (see RemoteAssets); was an [Embed].
 public class EmbeddedData_LairOfDraconisCXML extends ByteArrayAsset {
     public function EmbeddedData_LairOfDraconisCXML() {
         super();
-        return;
+        RemoteAssets.copyBytes("xmls/client/EmbeddedData_LairOfDraconisCXML.dat", this);
     }
 }
 }

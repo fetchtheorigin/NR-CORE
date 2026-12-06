@@ -21,6 +21,9 @@
   <div id="status">Loading Ruffle…</div>
 
   <script>
+    // The client fetches ~270 assets at startup; keep all their timings for DevTools.
+    performance.setResourceTimingBufferSize(1000);
+
     // URL options:  ?renderer=webgpu|wgpu-webgl|webgl|canvas  &quality=low|medium|high|best
     const opts = new URLSearchParams(location.search);
     const wsUrl = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws";

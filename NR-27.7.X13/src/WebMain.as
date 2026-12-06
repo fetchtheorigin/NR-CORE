@@ -10,6 +10,9 @@ import flash.display.Stage;
 import flash.display.StageScaleMode;
 import flash.events.Event;
 import flash.system.Capabilities;
+import flash.text.TextField;
+import flash.text.TextFieldAutoSize;
+import flash.text.TextFormat;
 
 import kabam.lib.net.NetConfig;
 import kabam.rotmg.account.AccountConfig;
@@ -17,8 +20,10 @@ import kabam.rotmg.appengine.AppEngineConfig;
 import kabam.rotmg.application.ApplicationConfig;
 import kabam.rotmg.application.ApplicationSpecificConfig;
 import kabam.rotmg.application.EnvironmentConfig;
+import kabam.rotmg.application.api.ApplicationSetup;
 import kabam.rotmg.arena.ArenaConfig;
 import kabam.rotmg.assets.AssetsConfig;
+import kabam.rotmg.assets.RemoteAssets;
 import kabam.rotmg.build.BuildConfig;
 import kabam.rotmg.characters.CharactersConfig;
 import kabam.rotmg.classes.ClassesConfig;
@@ -87,8 +92,39 @@ public class WebMain extends Sprite {
         this.setEnvironment();
         this.hackParameters();
         this.createContext();
-        new AssetLoader().load();
         stage.scaleMode = StageScaleMode.EXACT_FIT;
+        this.loadRemoteAssets();
+    }
+
+    // Images and data files are served by the account server (/assets/) instead of
+    // being embedded in the SWF, so they must be fetched before anything uses them.
+    private function loadRemoteAssets():void {
+        var base:String = this.context.injector.getInstance(ApplicationSetup).getAppEngineUrl(true);
+        var status:TextField = new TextField();
+        status.defaultTextFormat = new TextFormat("_sans", 16, 0xB3B3B3);
+        status.autoSize = TextFieldAutoSize.CENTER;
+        status.selectable = false;
+        status.x = 400;
+        status.y = 290;
+        status.text = "Loading assets...";
+        addChild(status);
+        RemoteAssets.preload(base, function (done:int, total:int):void {
+            status.text = "Loading assets... " + int(done * 100 / total) + "%";
+        }, function (failed:Array):void {
+            if (failed.length > 0) {
+                trace("RemoteAssets: " + failed.length + " failed:\n" + failed.join("\n"));
+            }
+            if (failed.length > 0 && failed[0].indexOf("manifest.json") == 0) {
+                status.text = "Could not load game assets from " + base + "\n" + failed[0];
+                return;
+            }
+            removeChild(status);
+            startGame();
+        });
+    }
+
+    private function startGame():void {
+        new AssetLoader().load();
         this.context.injector.getInstance(StartupSignal).dispatch();
         this.configureForAirIfDesktopPlayer();
         STAGE = stage;

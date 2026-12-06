@@ -1,11 +1,11 @@
 package kabam.rotmg.assets {
 import mx.core.*;
 
-[Embed(source="EmbeddedAssets_webEmbed_.dat", mimeType="application/octet-stream")]
+// Loaded at startup from the server's resources/client/models/EmbeddedAssets_webEmbed_.dat (see RemoteAssets); was an [Embed].
 public class EmbeddedAssets_webEmbed_ extends ByteArrayAsset {
     public function EmbeddedAssets_webEmbed_() {
         super();
-        return;
+        RemoteAssets.copyBytes("client/models/EmbeddedAssets_webEmbed_.dat", this);
     }
 }
 }

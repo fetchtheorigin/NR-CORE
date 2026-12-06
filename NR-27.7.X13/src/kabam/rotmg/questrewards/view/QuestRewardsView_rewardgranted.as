@@ -1,11 +1,11 @@
 package kabam.rotmg.questrewards.view {
+import kabam.rotmg.assets.RemoteAssets;
 import mx.core.*;
 
-[Embed(source="QuestRewardsView_rewardgranted.png")]
+// Loaded at startup from the server's resources/client/sprites/QuestRewardsView_rewardgranted.png (see RemoteAssets); was an [Embed].
 public class QuestRewardsView_rewardgranted extends BitmapAsset {
     public function QuestRewardsView_rewardgranted() {
-        super();
-        return;
+        super(RemoteAssets.bitmap("client/sprites/QuestRewardsView_rewardgranted.png"));
     }
 }
 }

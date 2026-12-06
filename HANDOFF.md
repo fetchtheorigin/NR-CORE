@@ -44,22 +44,20 @@ Notes:
   - the restore line "PackageReference Version unrecognized"
   - MSB3245 about `System.Threading.Tasks.Dataflow`
   - the NuGet vulnerability warnings
-- Output goes to `bin\`. Game resources (XML, maps, sprites) are in `bin\resources\`, which came from the community `resources.rar`.
+- Output goes to `bin\`. The game data is not in `bin\`: see "Game data" below.
 
 ### Client
 
-Run this from `NR-27.7.X13\` (Java needs to be on PATH):
+Java and Node.js need to be on PATH. In `NR-27.7.X13\`:
 
-```
-java -jar ..\SDK\AIRSDK_51.5.1\lib\mxmlc-cli.jar src\WebMain.as -output=bin-debug\WebMain-debug.swf ^
-  -source-path+=src -library-path+=libs -target-player=14.0 -swf-version=15 ^
-  -keep-as3-metadata+=Inject,Embed,PostConstruct,ArrayElementType ^
-  -debug=true -omit-trace-statements=false
-```
+- `BuildDesktop.bat` builds `bin-debug\WebMain-debug.swf`, the debug SWF that `Play.bat` runs.
+- `BuildWeb.bat` builds `bin-web\WebMain.swf`, the release SWF for the browser.
+
+Sprites and XMLs are not compiled into the SWF. The client downloads them from the server at startup (see "Game data" below), so changing them needs no client build.
 
 Notes:
 
-- Call the jar directly. `mxmlc.bat` breaks arguments that contain `=`.
+- The scripts call the mxmlc jar directly. `mxmlc.bat` breaks arguments that contain `=`.
 - Leave out `-load-config` so the default `air-config` is used. With `flex-config` the build fails with "Missing builtin type float".
 - `src\flashx\textLayout\formats\VerticalAlign.as` is a small constants shim that I added, because the AIR SDK doesn't ship that class.
 - The SWFs that AIR SDK 51 produces do not run in standalone Flash Players (11.9 and 32 both show a blank screen). That is why the client runs through `adl64.exe`, using the descriptor `bin-debug\NRClient-app.xml` (content `WebMain-debug.swf`, 800×600, renderMode direct).
@@ -100,6 +98,33 @@ The same client runs in any modern browser through Ruffle 0.8 (from npm, `@ruffl
 - Checked so far: title screen, guest play, character creation, entering the Nexus, movement and server sync. Combat, dungeons and sound have not been played through in the browser yet.
 - To let other machines connect, start the web server with `WEB_HOST=0.0.0.0` and open port 8000 in the firewall. `server.exe` and `wServer` can stay on localhost, because the web server bridges to them.
 
+## Game data (one set, on the server)
+
+All game data lives in `resources\` at the repo root, which is tracked in git. It originally came from the community `resources.rar` and used to sit in the ignored `bin\resources\`. Both servers find it through `"resourceFolder": "../resources"` in `server\server.json` and `wServer\wServer.json`; the build copies those files into `bin\`.
+
+| Folder | What it holds |
+|---|---|
+| `xmls\client\` | The 79 game XMLs (objects, items, tiles, dungeons, skins…). The servers use them as game data, and the client downloads the same files. |
+| `client\sprites\` | 136 sprite sheets and UI images, previously embedded in the client. |
+| `client\models\` | 47 3D models (`.obj` text) for 3D objects. |
+| `client\data\` | Particle effects, pro tips and the title-screen map background. |
+| `textures\`, `worlds\`, `data\`, `web\` | Unchanged from upstream: remote textures, maps, server settings, and files the account server serves (music, sfx, crossdomain.xml). |
+
+**To change a sprite or an XML,** edit the file in `resources\` and restart `server.exe` and `wServer.exe`. No client rebuild is needed, and players get the new file the next time they start the game.
+
+How it works:
+
+- At startup `server.exe` reads `xmls\client\` and `client\` into memory (`Resources.clientAssets` in `common\resources\Resources.cs`). It serves each file at `/assets/<path>` and a generated `/assets/manifest.json` that lists every file with a content hash (`server\RequestHandler.cs`).
+- The client requests `/assets/<path>?v=<hash>`. The server marks those responses cacheable forever, so a browser re-downloads a file only after its content changes. The manifest is always revalidated.
+- `WebMain` downloads everything, 8 at a time, behind a "Loading assets… N%" text, before it starts the game (`kabam\rotmg\assets\RemoteAssets.as`). The former `[Embed]` classes keep their names and read their data from `RemoteAssets`, so the rest of the client code is unchanged.
+- Code that runs before the download finishes must wait for it. `ClassesConfig` parses the players XML through `RemoteAssets.whenLoaded`. `EmbeddedData`'s file lists and `EmbeddedAssets.models_` are built on first use, because the context touches those classes before the download finishes.
+- Still embedded in the SWF: fonts, the vector `.swf` art, and the texture shader.
+- XML **additions** still work as before: `*.xml` files anywhere under `resources\xmls\` reach the client through `/app/getServerXmls`. A brand-new file in `xmls\client\` is not picked up by the client, because `EmbeddedData.as` lists those files by name.
+
+When the switch was made, the server's copies of `EmbeddedData_EquipCXML.dat` and `EmbeddedData_ObjectsCXML.dat` were newer than the client's (September vs August 2017: fame items, Backpack activation, 0x0754 Marketplace instead of Pet Upgrader). The server's versions are the ones that remain.
+
+**Load time:** startup is slower than with everything embedded. On a local server with a warm cache, the character list was ready at about 2.5 s with the old SWF and 4.0–4.3 s now. The 265 downloads take about 0.75 s even from cache, and parsing the assets afterwards runs about 30 % slower. A first-time visitor downloads about 4.3 MB instead of the 3.8 MB SWF. In return the client compiles in about 5 s instead of 17 s. `web\server.mjs` also gzips Ruffle itself, cutting its first-visit download from about 15 MB to 5 MB.
+
 ## Repo layout and git
 
 | Path | Tracked? | Notes |
@@ -110,11 +135,12 @@ The same client runs in any modern browser through Ruffle 0.8 (from npm, `@ruffl
 | `web\` (except `node_modules\`) | yes | browser front end |
 | `web\node_modules\` | ignored | restore with `npm install` in `web\` |
 | `web-client\` | ignored, unused | leftover partial PixiJS project from 2026-12-04; safe to delete |
-| `bin\` (incl. `resources\`) | ignored | build output and game resources |
+| `resources\` | yes | all game data (see "Game data"); moved here from the ignored `bin\resources\` on 2026-12-06 |
+| `bin\` | ignored | build output; `bin\server.json` and `bin\wServer.json` are copied from `server\` and `wServer\` by the build |
 | `packages\` | ignored | NuGet restore |
 | `SDK\` | ignored | AIR SDK, installed by the AIR SDK Manager |
 | `tools\` | ignored | `nuget.exe`, reference assemblies, `logs\` |
-| `NR-27.7.X13\` | yes (source) | client; its own `.gitignore` leaves out `bin-debug\` (except `NRClient-app.xml`) and `bin-web\` |
+| `NR-27.7.X13\` | yes (source) | client; its own `.gitignore` leaves out `bin-debug\` (except `NRClient-app.xml`) and `bin-web\`. The root `.gitignore` re-includes `src\kabam\rotmg\build\` and `src\kabam\rotmg\packages\`, which its generic `build/` and `packages` rules had kept out of git (36 files; a fresh clone could not compile the client before). |
 
 Upstream also ignores `wServer/logic/db/*.cs`, so a new behavior file placed in that folder won't be committed.
 

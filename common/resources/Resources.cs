@@ -5,6 +5,8 @@ using log4net;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.RegularExpressions;
 
 namespace common.resources
@@ -22,6 +24,8 @@ namespace common.resources
         public Packages Packages { get; private set; }
         public Regex[] FilterList { get; private set; }
         public IDictionary<string, byte[]> WebFiles { get; private set; }
+        public IDictionary<string, byte[]> ClientAssets { get; private set; }
+        public byte[] ClientAssetManifest { get; private set; }
         public IDictionary<string, byte[]> Languages { get; private set; }
         public IDictionary<string, byte[]> Textures { get; private set; }
         public byte[] ZippedTextures { get; private set; }
@@ -48,6 +52,7 @@ namespace common.resources
                 Packages.Load(resourcePath + "/data/packages.xml");
 
                 webFiles(resourcePath + "/web");
+                clientAssets(resourcePath);
                 languages(resourcePath + "/data/languages");
                 textures(resourcePath + "/textures"); // needs to be loaded after GameData
 
@@ -77,6 +82,55 @@ namespace common.resources
 
                 webFiles[webPath] = File.ReadAllBytes(file);
             }
+        }
+
+        // Folders the game client downloads at startup (served at /assets/<path>), so the
+        // sprites and XMLs exist only here and are edited in one place:
+        //   xmls/client  the game XMLs (also read by the servers as game data)
+        //   client       sprite sheets, 3D models and other client-only data
+        private static readonly string[] ClientAssetDirs = { "xmls/client", "client" };
+
+        private void clientAssets(string resourcePath)
+        {
+            Log.Info("Loading client assets...");
+
+            var assets = new SortedDictionary<string, byte[]>(StringComparer.Ordinal);
+            foreach (var sub in ClientAssetDirs)
+            {
+                var dir = Path.Combine(resourcePath, sub);
+                if (!Directory.Exists(dir))
+                    continue;
+                foreach (var file in Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories))
+                {
+                    var key = sub + "/" + file.Substring(dir.Length + 1).Replace("\\", "/");
+                    assets[key] = File.ReadAllBytes(file);
+                }
+            }
+            ClientAssets = new ReadOnlyDictionary<string, byte[]>(assets);
+
+            // {"files":[{"key":..,"type":"bitmap"|"bytes","hash":..,"size":..}]}; the client
+            // requests /assets/<key>?v=<hash>, so a changed file is never served from cache.
+            var json = new StringBuilder("{\"files\":[");
+            using (var sha1 = SHA1.Create())
+            {
+                var first = true;
+                foreach (var asset in assets)
+                {
+                    var ext = Path.GetExtension(asset.Key).ToLowerInvariant();
+                    var type = ext == ".png" || ext == ".jpg" ? "bitmap" : "bytes";
+                    var hash = BitConverter.ToString(sha1.ComputeHash(asset.Value)).Replace("-", "").Substring(0, 10).ToLowerInvariant();
+                    if (!first)
+                        json.Append(',');
+                    first = false;
+                    json.Append("{\"key\":\"").Append(asset.Key.Replace("\\", "\\\\").Replace("\"", "\\\""))
+                        .Append("\",\"type\":\"").Append(type)
+                        .Append("\",\"hash\":\"").Append(hash)
+                        .Append("\",\"size\":").Append(asset.Value.Length).Append('}');
+                }
+            }
+            json.Append("]}");
+            ClientAssetManifest = Encoding.UTF8.GetBytes(json.ToString());
+            Log.InfoFormat("{0} client assets", assets.Count);
         }
 
         private void languages(string dir)

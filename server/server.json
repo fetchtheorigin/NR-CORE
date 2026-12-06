@@ -13,7 +13,7 @@
   },
   "serverSettings": {
     "logFolder": "./logs",
-    "resourceFolder":  "./resources",
+    "resourceFolder":  "../resources",
     "sendGridApiKey": ""
   }
 }

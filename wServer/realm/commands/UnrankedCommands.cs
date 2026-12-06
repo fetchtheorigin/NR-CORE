@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -1266,7 +1267,7 @@ namespace wServer.realm.commands
         protected override bool Process(Player player, RealmTime time, string args)
         {
             var properName = player.Owner.Music;
-            var file = File.Create(Environment.CurrentDirectory + $"/resources/web/music/{properName}.mp3");
+            var file = File.Create(Path.Combine(player.Manager.Resources.ResourcePath, "web", "music", properName + ".mp3"));
             var artist = file.Tag.FirstPerformer ?? "Unknown";
             var title = file.Tag.Title ?? properName;
             var album = file.Tag.Album != null ? $" from {file.Tag.Album}" : "";

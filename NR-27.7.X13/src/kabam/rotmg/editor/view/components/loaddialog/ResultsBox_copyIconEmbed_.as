@@ -1,12 +1,11 @@
-﻿package kabam.rotmg.editor.view.components.loaddialog {
-import mx.core.BitmapAsset;
+package kabam.rotmg.editor.view.components.loaddialog {
+import kabam.rotmg.assets.RemoteAssets;
+import mx.core.*;
 
-[Embed(source="ResultsBox_copyIconEmbed_.png")]
+// Loaded at startup from the server's resources/client/sprites/ResultsBox_copyIconEmbed_.png (see RemoteAssets); was an [Embed].
 public class ResultsBox_copyIconEmbed_ extends BitmapAsset {
     public function ResultsBox_copyIconEmbed_() {
-        super();
+        super(RemoteAssets.bitmap("client/sprites/ResultsBox_copyIconEmbed_.png"));
     }
-
-
 }
 }

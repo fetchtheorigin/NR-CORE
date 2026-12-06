@@ -143,7 +143,12 @@ public class EmbeddedAssets {
     public static var SakuraEnvironment16x16Embed_:Class = EmbeddedAssets_SakuraEnvironment16x16Embed_;
     public static var SakuraEnvironment8x8Embed_:Class = EmbeddedAssets_SakuraEnvironment8x8Embed_;
     public static var HanamiParts8x8Embed_:Class = EmbeddedAssets_HanamiParts8x8Embed_;
-    public static var models_:Object = {
+    private static var models_Cache_:Object;
+    // Built on first use: its data comes from RemoteAssets, which is only filled once
+    // WebMain's preload has finished, after this class may already have been initialized.
+    public static function get models_():Object {
+        if (models_Cache_ == null) {
+            models_Cache_ = {
         "Monster Tank1": new monsterTank1Embed_(),
         "Monster Tank2": new monsterTank2Embed_(),
         "Monster Tank3": new monsterTank3Embed_(),
@@ -192,6 +197,9 @@ public class EmbeddedAssets {
         "Jacko": new jackoEmbed_(),
         "Pet Upgrader Obj": new petUpgrader_()
     };
+        }
+        return models_Cache_;
+    }
 
 
 }

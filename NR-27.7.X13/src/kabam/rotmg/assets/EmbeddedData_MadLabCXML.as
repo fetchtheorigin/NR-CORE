@@ -1,11 +1,11 @@
 package kabam.rotmg.assets {
 import mx.core.*;
 
-[Embed(source="EmbeddedData_MadLabCXML.dat", mimeType="application/octet-stream")]
+// Loaded at startup from the server's resources/xmls/client/EmbeddedData_MadLabCXML.dat (see RemoteAssets); was an [Embed].
 public class EmbeddedData_MadLabCXML extends ByteArrayAsset {
     public function EmbeddedData_MadLabCXML() {
         super();
-        return;
+        RemoteAssets.copyBytes("xmls/client/EmbeddedData_MadLabCXML.dat", this);
     }
 }
 }

@@ -1,11 +1,10 @@
 package kabam.rotmg.assets {
 import mx.core.*;
 
-[Embed(source="EmbeddedAssets_playersSkins16Embed_.png")]
+// Loaded at startup from the server's resources/client/sprites/EmbeddedAssets_playersSkins16Embed_.png (see RemoteAssets); was an [Embed].
 public class EmbeddedAssets_playersSkins16Embed_ extends BitmapAsset {
     public function EmbeddedAssets_playersSkins16Embed_() {
-        super();
-        return;
+        super(RemoteAssets.bitmap("client/sprites/EmbeddedAssets_playersSkins16Embed_.png"));
     }
 }
 }

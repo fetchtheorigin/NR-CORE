@@ -1,11 +1,11 @@
 package kabam.rotmg.assets {
 import mx.core.*;
 
-[Embed(source="EmbeddedData_hanaminexusObjectCXML.dat", mimeType="application/octet-stream")]
+// Loaded at startup from the server's resources/xmls/client/EmbeddedData_hanaminexusObjectCXML.dat (see RemoteAssets); was an [Embed].
 public class EmbeddedData_hanaminexusObjectCXML extends ByteArrayAsset {
     public function EmbeddedData_hanaminexusObjectCXML() {
         super();
-        return;
+        RemoteAssets.copyBytes("xmls/client/EmbeddedData_hanaminexusObjectCXML.dat", this);
     }
 }
 }

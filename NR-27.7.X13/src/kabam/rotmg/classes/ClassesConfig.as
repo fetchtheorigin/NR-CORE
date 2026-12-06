@@ -3,6 +3,7 @@ import kabam.rotmg.account.core.control.IsAccountRegisteredToBuyGoldGuard;
 import kabam.rotmg.account.core.signals.CharListDataSignal;
 import kabam.rotmg.account.core.signals.LogoutSignal;
 import kabam.rotmg.assets.EmbeddedData;
+import kabam.rotmg.assets.RemoteAssets;
 import kabam.rotmg.classes.control.BuyCharacterSkinCommand;
 import kabam.rotmg.classes.control.BuyCharacterSkinSignal;
 import kabam.rotmg.classes.control.FocusCharacterSkinSignal;
@@ -60,6 +61,11 @@ public class ClassesConfig implements IConfig {
     }
 
     private function init():void {
+        // The players XML comes from the server and arrives after the context is set up.
+        RemoteAssets.whenLoaded(this.parseClasses);
+    }
+
+    private function parseClasses():void {
         var _local1:XML = XML(new EmbeddedData.PlayersCXML());
         var _local2:ParseClassesXMLSignal = this.injector.getInstance(ParseClassesXMLSignal);
         _local2.dispatch(_local1);

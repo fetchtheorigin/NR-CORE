@@ -243,6 +243,9 @@ wServer/logic/db/*.cs
 # Local build tools (nuget.exe, .NET 4.6 reference assemblies) and server logs
 /tools/
 # Game client: source is tracked; its build output is ignored by NR-27.7.X13\.gitignore
+# Two client source packages match the generic "build/" and "**/packages/*" rules above.
+!/NR-27.7.X13/src/kabam/rotmg/build/
+!/NR-27.7.X13/src/kabam/rotmg/packages/**
 # Leftover partial PixiJS experiment (unused)
 /web-client/
 # Browser front end dependencies (Ruffle, ws); restore with "npm install" in web\

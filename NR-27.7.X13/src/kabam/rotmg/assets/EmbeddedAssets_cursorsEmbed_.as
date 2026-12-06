@@ -1,11 +1,10 @@
 package kabam.rotmg.assets {
 import mx.core.*;
 
-[Embed(source="EmbeddedAssets_cursorsEmbed_.png")]
+// Loaded at startup from the server's resources/client/sprites/EmbeddedAssets_cursorsEmbed_.png (see RemoteAssets); was an [Embed].
 public class EmbeddedAssets_cursorsEmbed_ extends BitmapAsset {
     public function EmbeddedAssets_cursorsEmbed_() {
-        super();
-        return;
+        super(RemoteAssets.bitmap("client/sprites/EmbeddedAssets_cursorsEmbed_.png"));
     }
 }
 }

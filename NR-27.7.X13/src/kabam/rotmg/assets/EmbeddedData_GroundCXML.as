@@ -1,11 +1,11 @@
 package kabam.rotmg.assets {
 import mx.core.*;
 
-[Embed(source="EmbeddedData_GroundCXML.dat", mimeType="application/octet-stream")]
+// Loaded at startup from the server's resources/xmls/client/EmbeddedData_GroundCXML.dat (see RemoteAssets); was an [Embed].
 public class EmbeddedData_GroundCXML extends ByteArrayAsset {
     public function EmbeddedData_GroundCXML() {
         super();
-        return;
+        RemoteAssets.copyBytes("xmls/client/EmbeddedData_GroundCXML.dat", this);
     }
 }
 }

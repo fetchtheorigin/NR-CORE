@@ -1,12 +1,11 @@
-﻿package kabam.rotmg.editor.view.components.preview {
-import mx.core.BitmapAsset;
+package kabam.rotmg.editor.view.components.preview {
+import kabam.rotmg.assets.RemoteAssets;
+import mx.core.*;
 
-[Embed(source="TextilePreview_textilepreviewiconsEmbed_.png")]
+// Loaded at startup from the server's resources/client/sprites/TextilePreview_textilepreviewiconsEmbed_.png (see RemoteAssets); was an [Embed].
 public class TextilePreview_textilepreviewiconsEmbed_ extends BitmapAsset {
     public function TextilePreview_textilepreviewiconsEmbed_() {
-        super();
+        super(RemoteAssets.bitmap("client/sprites/TextilePreview_textilepreviewiconsEmbed_.png"));
     }
-
-
 }
 }

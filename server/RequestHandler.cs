@@ -94,6 +94,13 @@ namespace server
 
             foreach (var f in resources.WebFiles)
                 Get[f.Key] = new StaticFile(f.Value, MimeMapping.GetMimeMapping(f.Key));
+
+            // The game client's sprites and XMLs (see Resources.ClientAssets). It requests each
+            // as /assets/<key>?v=<hash>, so a file's URL changes whenever its content does and it
+            // can be cached for good; the manifest listing those hashes is always revalidated.
+            Get["/assets/manifest.json"] = new StaticFile(resources.ClientAssetManifest, "application/json", "no-cache");
+            foreach (var f in resources.ClientAssets)
+                Get["/assets/" + f.Key] = new StaticFile(f.Value, MimeMapping.GetMimeMapping(f.Key), "public, max-age=31536000, immutable");
         }
 
         public static readonly Dictionary<string, RequestHandler> Get = new Dictionary<string, RequestHandler>

@@ -1,11 +1,11 @@
 package kabam.rotmg.pets.view.components {
+import kabam.rotmg.assets.RemoteAssets;
 import mx.core.*;
 
-[Embed(source="DialogCloseButton_CloseButtonAsset.png")]
+// Loaded at startup from the server's resources/client/sprites/DialogCloseButton_CloseButtonAsset.png (see RemoteAssets); was an [Embed].
 public class DialogCloseButton_CloseButtonAsset extends BitmapAsset {
     public function DialogCloseButton_CloseButtonAsset() {
-        super();
-        return;
+        super(RemoteAssets.bitmap("client/sprites/DialogCloseButton_CloseButtonAsset.png"));
     }
 }
 }

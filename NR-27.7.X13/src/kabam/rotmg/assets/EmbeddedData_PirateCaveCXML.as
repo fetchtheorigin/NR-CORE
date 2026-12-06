@@ -1,11 +1,11 @@
 package kabam.rotmg.assets {
 import mx.core.*;
 
-[Embed(source="EmbeddedData_PirateCaveCXML.dat", mimeType="application/octet-stream")]
+// Loaded at startup from the server's resources/xmls/client/EmbeddedData_PirateCaveCXML.dat (see RemoteAssets); was an [Embed].
 public class EmbeddedData_PirateCaveCXML extends ByteArrayAsset {
     public function EmbeddedData_PirateCaveCXML() {
         super();
-        return;
+        RemoteAssets.copyBytes("xmls/client/EmbeddedData_PirateCaveCXML.dat", this);
     }
 }
 }

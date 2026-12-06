@@ -5,6 +5,8 @@
 //   /ruffle/*       -> the self-hosted Ruffle build from node_modules
 //   /WebMain.swf    -> the client build (NR-27.7.X13/bin-web/WebMain.swf)
 //   /ws             -> WebSocket <-> TCP bridge to the game server (wServer, port 2050)
+//   /assets/*       -> proxied to the account server like the rest, gzipped on the way
+//                      when that helps (client images and data, see NR-27.7.X13/tools/assets.mjs)
 //   anything else   -> proxied to the account server (server.exe, port 8080)
 //
 // Serving the page and proxying the account server from the same origin means
@@ -21,6 +23,7 @@ import http from "node:http";
 import net from "node:net";
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { WebSocketServer } from "ws";
 
@@ -50,12 +53,20 @@ function splitHostPort(s) {
   return [s.slice(0, i), Number(s.slice(i + 1))];
 }
 
+// Already-compressed formats (PNG, JPG, SWF) gain nothing from gzip.
+const COMPRESSIBLE = new Set([".js", ".wasm", ".json", ".dat", ".html", ".css", ".xml", ".map"]);
+
+function wantsGzip(req, file) {
+  return COMPRESSIBLE.has(path.extname(file).toLowerCase()) &&
+    /\bgzip\b/.test(req.headers["accept-encoding"] || "");
+}
+
 function log(...args) {
   console.log(new Date().toISOString().slice(11, 19), ...args);
 }
 
 // Serves a file from inside `root`, refusing anything that resolves outside it.
-function serveFile(res, root, relPath, cache) {
+function serveFile(req, res, root, relPath, cache) {
   const full = path.resolve(root, "." + path.posix.normalize("/" + relPath));
   if (!full.startsWith(root + path.sep) && full !== root) {
     res.writeHead(403).end();
@@ -66,12 +77,19 @@ function serveFile(res, root, relPath, cache) {
       res.writeHead(404, { "Content-Type": "text/plain" }).end("Not found");
       return;
     }
-    res.writeHead(200, {
+    const headers = {
       "Content-Type": MIME[path.extname(full).toLowerCase()] || "application/octet-stream",
-      "Content-Length": st.size,
       "Cache-Control": cache,
-    });
-    fs.createReadStream(full).pipe(res);
+      "Vary": "Accept-Encoding",
+    };
+    const stream = fs.createReadStream(full);
+    if (wantsGzip(req, full)) {
+      res.writeHead(200, { ...headers, "Content-Encoding": "gzip" });
+      stream.pipe(zlib.createGzip({ level: 6 })).pipe(res);
+    } else {
+      res.writeHead(200, { ...headers, "Content-Length": st.size });
+      stream.pipe(res);
+    }
   });
 }
 
@@ -86,6 +104,13 @@ function proxyToAccountServer(req, res) {
       // the compressed bytes through instead of letting the browser decode them.
       const headers = { ...up.headers };
       delete headers["content-encoding"];
+      const pathname = req.url.split("?")[0];
+      if (pathname.startsWith("/assets/") && up.statusCode === 200 && wantsGzip(req, pathname)) {
+        delete headers["content-length"];
+        res.writeHead(200, { ...headers, "content-encoding": "gzip", vary: "Accept-Encoding" });
+        up.pipe(zlib.createGzip({ level: 6 })).pipe(res);
+        return;
+      }
       res.writeHead(up.statusCode || 502, headers);
       up.pipe(res);
     },
@@ -103,10 +128,10 @@ const server = http.createServer((req, res) => {
   const p = decodeURIComponent(url.pathname);
 
   if (req.method === "GET" || req.method === "HEAD") {
-    if (p === "/" || p === "/index.html") return serveFile(res, PUBLIC_DIR, "index.html", "no-cache");
-    if (p === "/WebMain.swf") return serveFile(res, path.dirname(SWF), path.basename(SWF), "no-cache");
-    if (p.startsWith("/ruffle/")) return serveFile(res, RUFFLE_DIR, p.slice("/ruffle/".length), "max-age=86400");
-    if (p.startsWith("/static/")) return serveFile(res, PUBLIC_DIR, p.slice(1), "no-cache");
+    if (p === "/" || p === "/index.html") return serveFile(req, res, PUBLIC_DIR, "index.html", "no-cache");
+    if (p === "/WebMain.swf") return serveFile(req, res, path.dirname(SWF), path.basename(SWF), "no-cache");
+    if (p.startsWith("/ruffle/")) return serveFile(req, res, RUFFLE_DIR, p.slice("/ruffle/".length), "max-age=86400");
+    if (p.startsWith("/static/")) return serveFile(req, res, PUBLIC_DIR, p.slice(1), "no-cache");
   }
   proxyToAccountServer(req, res);
 });

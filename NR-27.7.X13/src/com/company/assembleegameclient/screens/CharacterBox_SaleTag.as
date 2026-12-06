@@ -1,11 +1,11 @@
 package com.company.assembleegameclient.screens {
+import kabam.rotmg.assets.RemoteAssets;
 import mx.core.*;
 
-[Embed(source="CharacterBox_SaleTag.png")]
+// Loaded at startup from the server's resources/client/sprites/CharacterBox_SaleTag.png (see RemoteAssets); was an [Embed].
 public class CharacterBox_SaleTag extends BitmapAsset {
     public function CharacterBox_SaleTag() {
-        super();
-        return;
+        super(RemoteAssets.bitmap("client/sprites/CharacterBox_SaleTag.png"));
     }
 }
 }

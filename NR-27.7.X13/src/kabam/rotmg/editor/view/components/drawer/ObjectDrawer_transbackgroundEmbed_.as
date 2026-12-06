@@ -1,12 +1,11 @@
-﻿package kabam.rotmg.editor.view.components.drawer {
-import mx.core.BitmapAsset;
+package kabam.rotmg.editor.view.components.drawer {
+import kabam.rotmg.assets.RemoteAssets;
+import mx.core.*;
 
-[Embed(source="/com/company/assembleegameclient/mapeditor/MEMap_transbackgroundEmbed_.png")]
+// Loaded at startup from the server's resources/client/sprites/MEMap_transbackgroundEmbed_.png (see RemoteAssets); was an [Embed].
 public class ObjectDrawer_transbackgroundEmbed_ extends BitmapAsset {
     public function ObjectDrawer_transbackgroundEmbed_() {
-        super();
+        super(RemoteAssets.bitmap("client/sprites/MEMap_transbackgroundEmbed_.png"));
     }
-
-
 }
 }
