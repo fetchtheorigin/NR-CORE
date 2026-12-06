@@ -29,6 +29,14 @@ Account `account.1` in Redis has `admin 1` and `rank 100`.
 
 ## Building
 
+**Everything at once:** run `RebuildAll.bat`. It builds the servers, the browser client and the desktop client, in that order, and stops at the first failure.
+
+- **Running servers:** if `server.exe` or `wServer.exe` from this repo's `bin\` is running, the script closes it first, because the running servers lock their DLLs. It starts them again in their own windows afterwards, even when the build fails. Servers that were not running stay closed.
+- **Options**, in any order:
+  - `RebuildAll.bat start` starts both servers afterwards either way.
+  - `nopause` skips the closing pause, for use from other scripts.
+- **Left running:** the browser front end (`node web\server.mjs`) and a running desktop client. Reload the page, or restart `Play.bat`, to get the new client.
+
 ### Server
 
 Run `Build.bat`. It does two things:
