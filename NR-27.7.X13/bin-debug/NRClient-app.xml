@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AIR descriptor for running the NR client locally with the AIR SDK's adl. -->
+<application xmlns="http://ns.adobe.com/air/application/51.5">
+    <id>local.nrcore.client</id>
+    <filename>NRClient</filename>
+    <name>NR Client</name>
+    <versionNumber>1.0.0</versionNumber>
+    <initialWindow>
+        <content>WebMain-debug.swf</content>
+        <title>NR Client</title>
+        <width>800</width>
+        <height>600</height>
+        <visible>true</visible>
+        <resizable>true</resizable>
+        <renderMode>direct</renderMode>
+    </initialWindow>
+</application>

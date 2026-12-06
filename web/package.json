@@ -1,0 +1,13 @@
+{
+  "name": "nr-web",
+  "private": true,
+  "description": "Runs the NR-27.7.X13 Flash client in the browser through Ruffle, with an HTTP proxy to the account server and a WebSocket bridge to the game server.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@ruffle-rs/ruffle": "^0.8.0",
+    "ws": "^8.23.1"
+  }
+}

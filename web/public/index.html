@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NR Client</title>
+  <style>
+    :root { --bg: #000; --fg: #ccc; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); overflow: hidden;
+                 font: 14px system-ui, sans-serif; }
+    /* The client is authored at 800x600 and uses EXACT_FIT, so keep a 4:3 box
+       that is as large as the window allows. */
+    #game { position: absolute; inset: 0; margin: auto;
+            width: min(100vw, calc(100vh * 4 / 3)); height: min(100vh, calc(100vw * 3 / 4)); }
+    #game > * { width: 100%; height: 100%; display: block; }
+    #status { position: absolute; left: 8px; bottom: 6px; opacity: .6; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="status">Loading Ruffle…</div>
+
+  <script>
+    // URL options:  ?renderer=webgpu|wgpu-webgl|webgl|canvas  &quality=low|medium|high|best
+    const opts = new URLSearchParams(location.search);
+    const wsUrl = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws";
+    const renderer = opts.get("renderer");
+
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.RufflePlayer.config = {
+      publicPath: "/ruffle/",
+      polyfills: false,
+      autoplay: "on",
+      unmuteOverlay: "hidden",
+      splashScreen: false,
+      letterbox: "off",
+      contextMenu: "rightClickOnly",
+      quality: opts.get("quality") || "high",
+      // The game server announces itself as 127.0.0.1:2050 (wServer.json "address").
+      // Ruffle sends any flash.net.Socket to those hosts over this page's /ws bridge.
+      socketProxy: [
+        { host: "127.0.0.1", port: 2050, proxyUrl: wsUrl },
+        { host: "localhost", port: 2050, proxyUrl: wsUrl },
+        { host: location.hostname, port: 2050, proxyUrl: wsUrl },
+      ],
+      preferredRenderer: renderer || undefined,
+      logLevel: opts.get("log") || "warn",
+      maxExecutionDuration: 30,
+    };
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const status = document.getElementById("status");
+      const player = window.RufflePlayer.newest().createPlayer();
+      document.getElementById("game").appendChild(player);
+      player.addEventListener("loadedmetadata", () => { status.textContent = ""; });
+      player.ruffle().load({ url: "/WebMain.swf", parameters: { env: "web" } })
+        .catch((e) => { status.textContent = "Failed to load the client: " + e; });
+      player.focus();
+    });
+  </script>
+  <script src="/ruffle/ruffle.js"></script>
+</body>
+</html>

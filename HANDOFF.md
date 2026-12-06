@@ -1,6 +1,6 @@
 # NR-CORE local setup — handoff
 
-State as of 2026-12-03. Everything lives in `C:\Users\trade\Documents\GitHub\NR-CORE`.
+State as of 2026-12-06. Everything lives in `C:\Users\trade\Documents\GitHub\NR-CORE`.
 The older working copy at `C:\Users\trade\Desktop\pservertest` is no longer used and can be deleted.
 
 ## What this is
@@ -10,14 +10,18 @@ The older working copy at `C:\Users\trade\Desktop\pservertest` is no longer used
   - `bin\server.exe`: the account/HTTP server on `127.0.0.1:8080`.
   - `bin\wServer.exe`: the game server on port `2050`.
 - **Database:** Redis, installed as a Windows service on port 6379, which starts with Windows.
-- **Client:** NR-27.7.X13 (ActionScript), in `NR-27.7.X13\`. It runs in the AIR runtime (`adl64.exe`) from the AIR SDK in `SDK\AIRSDK_51.5.1`.
+- **Client:** NR-27.7.X13 (ActionScript), in `NR-27.7.X13\`. It runs two ways:
+  - **Desktop:** in the AIR runtime (`adl64.exe`) from the AIR SDK in `SDK\AIRSDK_51.5.1`.
+  - **Browser:** in [Ruffle](https://ruffle.rs) (a Flash player written in Rust/WebAssembly), served by `web\server.mjs` on `http://127.0.0.1:8000`. See "Browser client" below.
 - **Imported enemy behaviors:** the enemy behavior library from [Zolmex/alloy-server](https://github.com/Zolmex/alloy-server) is imported and adapted. Details are in the "Alloy behavior import" section below.
 
 ## Daily use
 
-1. Run `StartServers.bat`. It opens one window per server; wait about 10 s for wServer to finish loading.
-2. Run `NR-27.7.X13\Play.bat`.
-3. To stop the servers, close their windows, or run `Stop-Process -Name server, wServer`.
+1. Run `StartServers.bat`. It opens one window each for the account server, the game server and the browser front end; wait about 10 s for wServer to finish loading.
+2. Play either way:
+   - in a browser at http://127.0.0.1:8000/
+   - or on the desktop with `NR-27.7.X13\Play.bat`
+3. To stop everything, close the windows, or run `Stop-Process -Name server, wServer, node`. That also stops any other Node.js programs you have running.
 
 Don't start the servers twice, because the second pair fails on the ports already in use.
 
@@ -60,18 +64,57 @@ Notes:
 - `src\flashx\textLayout\formats\VerticalAlign.as` is a small constants shim that I added, because the AIR SDK doesn't ship that class.
 - The SWFs that AIR SDK 51 produces do not run in standalone Flash Players (11.9 and 32 both show a blank screen). That is why the client runs through `adl64.exe`, using the descriptor `bin-debug\NRClient-app.xml` (content `WebMain-debug.swf`, 800×600, renderMode direct).
 
+### Browser client (Ruffle)
+
+The same client runs in any modern browser through Ruffle 0.8 (from npm, `@ruffle-rs/ruffle`). Ruffle picks its renderer itself; on this PC it chose `wgpu-webgl`.
+
+**Pieces:**
+
+| File | What it does |
+|---|---|
+| `web\server.mjs` | Node server on `127.0.0.1:8000`: serves the page, Ruffle and the SWF, and proxies everything else to the account server on 8080, so the browser only ever talks to one origin and needs no CORS. `/ws` is a WebSocket↔TCP bridge to wServer on 2050. Settings come from env vars `WEB_HOST`, `WEB_PORT`, `ACCOUNT`, `GAME`, `SWF` (see the top of the file). |
+| `web\public\index.html` | The Ruffle page. It passes the flashvar `env=web` and maps sockets to `127.0.0.1:2050` (the address in `wServer.json`) onto `/ws`. Optional URL options: `?renderer=webgpu\|wgpu-webgl\|webgl\|canvas`, `&quality=low\|medium\|high\|best`. |
+| `web\package.json` | Dependencies: `@ruffle-rs/ruffle` and `ws`. Run `npm install` in `web\` after a fresh clone. |
+| `NR-27.7.X13\BuildWeb.bat` | Builds the release SWF for the browser into `NR-27.7.X13\bin-web\WebMain.swf`. |
+
+**Client changes made for the browser** (all in `NR-27.7.X13\src`):
+
+- A `web` environment: `BuildEnvironment.WEB`, `BuildEnvironments.WEB = "web"`, a case in `ApplicationConfig`, and the new `kabam\rotmg\application\impl\WebSetup.as`. It sends account requests to whatever origin served the SWF.
+- `appengine\impl\AppEngineRetryLoader.as` now inflates a copy of each reply. Ruffle empties a `ByteArray` whose `inflate()` fails, and that broke uncompressed replies.
+- `util\redrawers\GlowRedrawer.as` restores sprite transparency with `copyChannel` instead of `draw(..., BlendMode.ALPHA)`, which Ruffle doesn't support (sprites had black boxes). The desktop AIR client gives the same result either way.
+- `TextureRedrawer.clearCache()` and `CachingColorTransformer.clear()` drop their caches without calling `dispose()`. They run on every map change, and map squares and objects can still be drawing those bitmaps. Ruffle shrinks a disposed bitmap to 0×0, and its GPU renderer then crashes the whole player ("wgpu error … Dimension X is zero").
+- `sound\SoundEffectLibrary.as`: `updateVolume` and `updateTransform` loop over the dictionary keys (the sound channels) with `for…in`. They used `for each`, which yields the volumes, so moving the sound-effects slider threw a type error. That bug existed under AIR too.
+
+**Server fix found while testing:** `wServer\networking\handlers\PlayerShootHandler.cs` now ignores a shot that arrives while the player is between worlds. It used to throw a `NullReferenceException` and disconnect the client.
+
+**Build notes:**
+
+- `-compiler.float=false` is required. AIR SDK 51 otherwise writes ABC bytecode 47.16, which Ruffle rejects ("VerifyError #1107: The ABC data is corrupt"). With it off, the bytecode is the Flash Player 46.16 format.
+- mxmlc only finds `air-config.xml` through the `-Dflexlib=<sdk>\frameworks` Java property, so `BuildWeb.bat` passes that.
+- The proxy strips `Content-Encoding: deflate` from account-server replies. `server.exe` sends raw deflate, and the client inflates replies itself, as it does under AIR.
+
+**Known limits in the browser:**
+
+- News images hosted on Discord are blocked by the browser (CORS), so those tiles show the default art. The errors in the console are harmless.
+- Hardware acceleration (the client's Stage3D path, off by default) has not been tested under Ruffle. Leave it off if anything looks wrong.
+- Checked so far: title screen, guest play, character creation, entering the Nexus, movement and server sync. Combat, dungeons and sound have not been played through in the browser yet.
+- To let other machines connect, start the web server with `WEB_HOST=0.0.0.0` and open port 8000 in the firewall. `server.exe` and `wServer` can stay on localhost, because the web server bridges to them.
+
 ## Repo layout and git
 
 | Path | Tracked? | Notes |
 |---|---|---|
 | `common\`, `server\`, `wServer\`, … | yes | upstream NR-CORE source |
 | `wServer\logic\alloy\` | yes | alloy behavior import (commit `5f53dea`) |
-| `Build.bat`, `StartServers.bat`, `HANDOFF.md` | not yet committed | |
+| `Build.bat`, `StartServers.bat`, `HANDOFF.md` | yes | |
+| `web\` (except `node_modules\`) | yes | browser front end |
+| `web\node_modules\` | ignored | restore with `npm install` in `web\` |
+| `web-client\` | ignored, unused | leftover partial PixiJS project from 2026-12-04; safe to delete |
 | `bin\` (incl. `resources\`) | ignored | build output and game resources |
 | `packages\` | ignored | NuGet restore |
 | `SDK\` | ignored | AIR SDK, installed by the AIR SDK Manager |
 | `tools\` | ignored | `nuget.exe`, reference assemblies, `logs\` |
-| `NR-27.7.X13\` | ignored | client; remove its `.gitignore` line to track it |
+| `NR-27.7.X13\` | yes (source) | client; its own `.gitignore` leaves out `bin-debug\` (except `NRClient-app.xml`) and `bin-web\` |
 
 Upstream also ignores `wServer/logic/db/*.cs`, so a new behavior file placed in that folder won't be committed.
 
@@ -128,5 +171,5 @@ Expected startup line:
 
 1. Play-test the imported bosses, especially Shatters, Lost Halls, Oryx Castle and Abyss, and tune any speeds or projectile mappings that feel wrong.
 2. Add the missing helper objects to the XML to re-enable the disabled Abyss and Shatters pieces. Do the same for the 56 skipped enemies if you want them.
-3. Commit `Build.bat`, `StartServers.bat`, the `.gitignore` change and this file.
+3. Play-test combat, dungeons and sound in the browser.
 4. Delete `C:\Users\trade\Desktop\pservertest` once you're happy.

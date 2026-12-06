@@ -242,5 +242,8 @@ wServer/logic/db/*.cs
 /SDK/
 # Local build tools (nuget.exe, .NET 4.6 reference assemblies) and server logs
 /tools/
-# Game client (separate project, kept alongside the server)
-/NR-27.7.X13/
+# Game client: source is tracked; its build output is ignored by NR-27.7.X13\.gitignore
+# Leftover partial PixiJS experiment (unused)
+/web-client/
+# Browser front end dependencies (Ruffle, ws); restore with "npm install" in web\
+/web/node_modules/

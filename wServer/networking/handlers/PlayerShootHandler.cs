@@ -21,6 +21,12 @@ namespace wServer.networking.handlers
         
         private void Handle(Player player, PlayerShoot packet)
         {
+            // A shot can arrive while the player is between worlds (e.g. during a
+            // reconnect); there is nothing to shoot into, so ignore it instead of
+            // throwing and disconnecting the client.
+            if (player?.Owner == null)
+                return;
+
             Item item;
             if (!player.Manager.Resources.GameData.Items.TryGetValue(packet.ContainerType, out item))
             {
