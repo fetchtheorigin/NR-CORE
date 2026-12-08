@@ -1,7 +1,7 @@
 ﻿package com.company.assembleegameclient.ui {
+import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
 import flash.events.MouseEvent;
 
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
 
 public class TextButtonBase extends BackgroundFilledText {
 
@@ -17,7 +17,7 @@ public class TextButtonBase extends BackgroundFilledText {
     }
 
     public function setText(_arg1:String):void {
-        text_.setStringBuilder(new LineBuilder().setParams(_arg1));
+        text_.setStringBuilder(new StaticStringBuilder(_arg1));
     }
 
     public function setEnabled(_arg1:Boolean):void {

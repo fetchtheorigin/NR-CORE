@@ -110,7 +110,7 @@ public class BattleSummaryDialog extends Sprite {
 
     private function makeButton():StaticTextButton {
         var _local1:StaticTextButton;
-        _local1 = new StaticTextButton(16, TextKey.BATTLE_SUMMARY_CLOSE, 100);
+        _local1 = new StaticTextButton(16, "Close", 100);
         _local1.addEventListener(MouseEvent.CLICK, this.closeClicked);
         _local1.y = ((this.HEIGHT - _local1.height) - 10);
         _local1.x = ((this.WIDTH / 2) - (_local1.width / 2));

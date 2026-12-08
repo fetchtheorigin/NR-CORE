@@ -17,7 +17,6 @@ import flash.display.Sprite;
 import flash.events.Event;
 import flash.events.MouseEvent;
 
-import kabam.rotmg.text.model.TextKey;
 
 class EditBoard extends Sprite {
 
@@ -68,12 +67,12 @@ class EditBoard extends Sprite {
         this.scrollBar_.addEventListener(Event.CHANGE, this.onScrollBarChange);
         addChild(this.scrollBar_);
         this.w_ = (TEXT_WIDTH + 26);
-        this.cancelButton_ = new DeprecatedTextButton(14, TextKey.FRAME_CANCEL, 120);
+        this.cancelButton_ = new DeprecatedTextButton(14, "Cancel", 120);
         this.cancelButton_.x = 4;
         this.cancelButton_.y = (TEXT_HEIGHT + 4);
         this.cancelButton_.addEventListener(MouseEvent.CLICK, this.onCancel);
         addChild(this.cancelButton_);
-        this.saveButton_ = new DeprecatedTextButton(14, TextKey.EDIT_GUILD_BOARD_SAVE, 120);
+        this.saveButton_ = new DeprecatedTextButton(14, "Save", 120);
         this.saveButton_.x = (this.w_ - 124);
         this.saveButton_.y = (TEXT_HEIGHT + 4);
         this.saveButton_.addEventListener(MouseEvent.CLICK, this.onSave);

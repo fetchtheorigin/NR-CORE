@@ -127,11 +127,11 @@ public class StaticDialog extends Sprite {
 
     private function makeNonNullButtons():void {
         if (this.leftButtonKey != null) {
-            this.leftButton = new DeprecatedTextButton(16, this.leftButtonKey, 120, true);
+            this.leftButton = new DeprecatedTextButton(16, this.leftButtonKey, 120);
             this.leftButton.addEventListener(MouseEvent.CLICK, this.onLeftButtonClick);
         }
         if (this.rightButtonKey != null) {
-            this.rightButton = new DeprecatedTextButton(16, this.rightButtonKey, 120, true);
+            this.rightButton = new DeprecatedTextButton(16, this.rightButtonKey, 120);
             this.rightButton.addEventListener(MouseEvent.CLICK, this.onRightButtonClick);
         }
     }

@@ -28,7 +28,7 @@ public class ConfirmBuyModal extends Sprite {
     public static var free:Boolean = true;
 
     private const closeButton:DialogCloseButton = PetsViewAssetFactory.returnCloseButton(ConfirmBuyModal.WIDTH);
-    private const buyButton:LegacyBuyButton = new LegacyBuyButton(TextKey.SELLABLEOBJECTPANEL_BUY, 16, 0, Currency.INVALID);
+    private const buyButton:LegacyBuyButton = new LegacyBuyButton("Buy {cost}", 16, 0, Currency.INVALID);
 
     private var buyButtonClicked:NativeSignal;
     private var quantityInputText:TextFieldDisplayConcrete;

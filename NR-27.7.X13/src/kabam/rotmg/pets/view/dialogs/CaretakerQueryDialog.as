@@ -25,8 +25,8 @@ public class CaretakerQueryDialog extends Sprite {
     public static const HEIGHT:int = 428;
     public static const TITLE:String = "CaretakerQueryDialog.title";
     public static const QUERY:String = "CaretakerQueryDialog.query";
-    public static const CLOSE:String = "Close.text";
-    public static const BACK:String = "Screens.back";
+    public static const CLOSE:String = "close";
+    public static const BACK:String = "back";
     public static const CATEGORIES:Array = [{
         "category": "CaretakerQueryDialog.category_petYard",
         "info": "CaretakerQueryDialog.info_petYard"

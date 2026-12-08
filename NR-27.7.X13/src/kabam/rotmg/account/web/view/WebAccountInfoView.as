@@ -78,17 +78,17 @@ public class WebAccountInfoView extends Sprite implements AccountInfoView {
     }
 
     private function makeLoginButton():void {
-        this.loginButton = new TitleMenuOption(TextKey.LOG_IN, FONT_SIZE, false);
+        this.loginButton = new TitleMenuOption("log in", FONT_SIZE, false);
         this.loginButton.setAutoSize(TextFieldAutoSize.RIGHT);
     }
 
     private function makeResetButton():void {
-        this.resetButton = new TitleMenuOption("reset", FONT_SIZE, false);
+        this.resetButton = new TitleMenuOption("", FONT_SIZE, false);
         this.resetButton.setAutoSize(TextFieldAutoSize.RIGHT);
     }
 
     private function makeRegisterButton():void {
-        this.registerButton = new TitleMenuOption(TextKey.REGISTER, FONT_SIZE, false);
+        this.registerButton = new TitleMenuOption("register", FONT_SIZE, false);
         this.registerButton.setAutoSize(TextFieldAutoSize.RIGHT);
     }
 
@@ -125,7 +125,7 @@ public class WebAccountInfoView extends Sprite implements AccountInfoView {
     private function showUIForRegisteredAccount():void {
         this.accountText.setStringBuilder(new LineBuilder().setParams(TextKey.LOGGED_IN_TEXT, {"userName": this.userName}));
         var _local1:BuildData = StaticInjectorContext.getInjector().getInstance(BuildData);
-        this.loginButton.setTextKey(TextKey.LOG_OUT);
+        this.loginButton.setText("log out");
         if ((((_local1.getEnvironment() == BuildEnvironment.TESTING)) || ((_local1.getEnvironment() == BuildEnvironment.LOCALHOST)))) {
             this.addAndAlignHorizontally(this.accountText, this.makeDividerText(), this.resetButton, this.makeDividerText(), this.loginButton);
         }
@@ -136,7 +136,7 @@ public class WebAccountInfoView extends Sprite implements AccountInfoView {
 
     private function showUIForGuestAccount():void {
         this.accountText.setStringBuilder(new LineBuilder().setParams(TextKey.GUEST_ACCOUNT, {"userName": this.userName}));
-        this.loginButton.setTextKey(TextKey.LOG_IN);
+        this.loginButton.setText("log in");
         this.addAndAlignHorizontally(this.accountText, this.makeDividerText(), this.registerButton, this.makeDividerText(), this.loginButton);
     }
 

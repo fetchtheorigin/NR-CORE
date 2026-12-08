@@ -70,7 +70,7 @@ public class MysteryBoxSelectEntry extends Sprite {
         this.addNewText();
         this.buyButton = new LegacyBuyButton("", 16, 0, Currency.INVALID, false, this.mbi.isOnSale());
         if (this.mbi.unitsLeft == 0) {
-            this.buyButton.setText(LineBuilder.getLocalizedStringFromKey("MysteryBoxError.soldOutButton"));
+            this.buyButton.setText("Sold Out");
         }
         else {
             if (this.mbi.isOnSale()) {
@@ -157,7 +157,7 @@ public class MysteryBoxSelectEntry extends Sprite {
 
     private function markAsSold() {
         this.buyButton.setPrice(0, Currency.INVALID);
-        this.buyButton.setText(LineBuilder.getLocalizedStringFromKey("MysteryBoxError.soldOutButton"));
+        this.buyButton.setText("Sold Out");
         if (((this.leftNavSprite) && ((this.leftNavSprite.parent == this)))) {
             removeChild(this.leftNavSprite);
             this.leftNavSprite.removeEventListener(MouseEvent.CLICK, this.onClick);
@@ -349,7 +349,7 @@ public class MysteryBoxSelectEntry extends Sprite {
                     "box": (((this.mbi.unitsLeft == 1)) ? LineBuilder.getLocalizedStringFromKey("MysteryBoxError.box") : LineBuilder.getLocalizedStringFromKey("MysteryBoxError.boxes"))
                 });
             }
-            _local4 = new Dialog("MysteryBoxRollModal.purchaseFailedString", _local3, "MysteryBoxRollModal.okString", null, null);
+            _local4 = new Dialog("MysteryBoxRollModal.purchaseFailedString", _local3, "OK", null, null);
             _local4.addEventListener(Dialog.LEFT_BUTTON, this.onErrorOk);
             _local2.dispatch(_local4);
         }

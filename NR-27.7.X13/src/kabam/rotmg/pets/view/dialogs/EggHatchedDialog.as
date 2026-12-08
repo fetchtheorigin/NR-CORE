@@ -21,7 +21,7 @@ public class EggHatchedDialog extends Sprite {
     private const titleTextfield:TextFieldDisplayConcrete = PetsViewAssetFactory.returnTextfield(0xFFFFFF, 18, true);
     private const typeTextfield:TextFieldDisplayConcrete = PetsViewAssetFactory.returnTextfield(16777103, 16, true);
     private const eggHatchImage:DisplayObject = new EggHatchImage();
-    private const sendToYardButton:DeprecatedTextButton = new DeprecatedTextButton(16, "Pets.sendToYard", 120);
+    private const sendToYardButton:DeprecatedTextButton = new DeprecatedTextButton(16, "Send to Yard", 120);
     public const closed:Signal = new Signal();
 
     private var EggHatchImage:Class;

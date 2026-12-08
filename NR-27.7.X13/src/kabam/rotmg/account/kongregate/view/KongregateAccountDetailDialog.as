@@ -31,7 +31,7 @@ public class KongregateAccountDetailDialog extends Sprite {
 
     public function setInfo(_arg1:String, _arg2:String, _arg3:Boolean):void {
         var _local4:Frame;
-        _local4 = new Frame(TextKey.KONGREGATEACCOUNTDETAILDIALOG_TITLE, "", TextKey.KONGREGATEACCOUNTDETAILDIALOG_RIGHTBUTTON);
+        _local4 = new Frame(TextKey.KONGREGATEACCOUNTDETAILDIALOG_TITLE, "", "Continue");
         addChild(_local4);
         this.loginText_ = new TextFieldDisplayConcrete().setSize(18).setColor(0xB3B3B3);
         this.loginText_.setBold(true);
@@ -63,7 +63,7 @@ public class KongregateAccountDetailDialog extends Sprite {
             _local4.h_ = (_local4.h_ + 88);
         }
         else {
-            this.register_ = new DeprecatedClickableText(12, false, TextKey.KONGREGATEACCOUNTDETAILDIALOG_REGISTER);
+            this.register_ = new DeprecatedClickableText(12, false, "Register");
             this.register_.addEventListener(MouseEvent.CLICK, this.onRegister);
         }
         _local4.rightButton_.addEventListener(MouseEvent.CLICK, this.onContinue);

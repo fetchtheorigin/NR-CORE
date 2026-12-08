@@ -12,7 +12,6 @@ import kabam.rotmg.pets.data.PetVO;
 import kabam.rotmg.pets.util.PetsConstants;
 import kabam.rotmg.pets.util.PetsViewAssetFactory;
 import kabam.rotmg.pets.view.components.PetTooltip;
-import kabam.rotmg.text.model.TextKey;
 import kabam.rotmg.text.view.TextFieldDisplayConcrete;
 import kabam.rotmg.text.view.stringBuilder.LineBuilder;
 
@@ -56,9 +55,9 @@ public class PetPanel extends Panel {
 
 
     private function createButtons():void {
-        this.followButton = this.makeButton(TextKey.PET_PANEL_FOLLOW);
-        this.releaseButton = this.makeButton(TextKey.RELEASE);
-        this.unFollowButton = this.makeButton(TextKey.PET_PANEL_UNFOLLOW);
+        this.followButton = this.makeButton("Follow");
+        this.releaseButton = this.makeButton("Release");
+        this.unFollowButton = this.makeButton("Unfollow");
         this.alignButtons();
     }
 

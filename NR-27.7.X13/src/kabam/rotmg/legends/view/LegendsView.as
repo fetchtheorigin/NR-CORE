@@ -164,7 +164,7 @@ public class LegendsView extends Sprite {
     }
 
     private function makeCloseButton():void {
-        this.closeButton = new TitleMenuOption(TextKey.DONE_TEXT, 36, false);
+        this.closeButton = new TitleMenuOption("done", 36, false);
         this.closeButton.setAutoSize(TextFieldAutoSize.CENTER);
         this.closeButton.setVerticalAlign(TextFieldDisplayConcrete.MIDDLE);
         this.closeButton.x = 400;

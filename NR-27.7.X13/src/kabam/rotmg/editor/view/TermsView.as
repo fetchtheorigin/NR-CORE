@@ -19,7 +19,7 @@ public class TermsView extends Sprite {
 
     public function TermsView() {
         addChild(new ScreenBase());
-        this.termsDialog = new Dialog(TextKey.TERMSVIEW_TITLE, "", TextKey.TERMSVIEW_NO, TextKey.TERMSVIEW_YES, null);
+        this.termsDialog = new Dialog(TextKey.TERMSVIEW_TITLE, "", "Decline", "Accept", null);
         var _local_1:String = (('<font color="#7777EE"><a href="' + Parameters.TERMS_OF_USE_URL) + '" target="_blank">');
         var _local_2:String = "</a></font>";
         this.termsDialog.textText_.setHTML(true);
@@ -38,7 +38,7 @@ public class TermsView extends Sprite {
 
     private function reject(_arg_1:Event):void {
         removeChild(this.termsDialog);
-        this.rejectDialog = new Dialog(null, TextKey.TERMSVIEW_TEXT, TextKey.TERMSVIEW_YEAWEARECOOL, null, "/noWay");
+        this.rejectDialog = new Dialog(null, TextKey.TERMSVIEW_TEXT, "OK", null, "/noWay");
         this.rejectDialog.addEventListener(Dialog.LEFT_BUTTON, this.onYeaWereCool);
         addChild(this.rejectDialog);
     }

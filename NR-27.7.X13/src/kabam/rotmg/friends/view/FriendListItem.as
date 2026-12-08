@@ -52,13 +52,13 @@ public class FriendListItem extends FListItem {
         this._serverText.setStringBuilder(new StaticStringBuilder(this._serverName));
         addChild(this._serverText);
         var _local3:IconButtonFactory = StaticInjectorContext.getInjector().getInstance(IconButtonFactory);
-        this._jumpButton = _local3.create(AssetLibrary.getImageFromSet("lofiInterface2", 3), TextKey.FRIEND_TELEPORT_TITLE, "", "");
+        this._jumpButton = _local3.create(AssetLibrary.getImageFromSet("lofiInterface2", 3), "Join", "", "");
         this._jumpButton.setToolTipTitle(TextKey.FRIEND_TELEPORT_TITLE);
         this._jumpButton.x = (this.width - 270);
         this._jumpButton.y = 4;
         this._jumpButton.addEventListener(MouseEvent.CLICK, this.onJumpClicked);
         addChild(this._jumpButton);
-        this._whisperButton = _local3.create(AssetLibrary.getImageFromSet("lofiInterfaceBig", 21), TextKey.PLAYERMENU_PM, "", "");
+        this._whisperButton = _local3.create(AssetLibrary.getImageFromSet("lofiInterfaceBig", 21), "Whisper", "", "");
         this._whisperButton.x = (this.width - 130);
         this._whisperButton.y = 4;
         this._whisperButton.addEventListener(MouseEvent.CLICK, this.onWhisperClicked);

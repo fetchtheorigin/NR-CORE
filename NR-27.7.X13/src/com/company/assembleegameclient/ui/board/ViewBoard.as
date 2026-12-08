@@ -18,7 +18,6 @@ import flash.display.Sprite;
 import flash.events.Event;
 import flash.events.MouseEvent;
 
-import kabam.rotmg.text.model.TextKey;
 
 class ViewBoard extends Sprite {
 
@@ -73,13 +72,13 @@ class ViewBoard extends Sprite {
             addChild(this.scrollBar_);
         }
         this.w_ = (TEXT_WIDTH + ((_local6) ? 26 : 0));
-        this.editButton_ = new DeprecatedTextButton(14, TextKey.VIEW_GUILD_BOARD_EDIT, 120);
+        this.editButton_ = new DeprecatedTextButton(14, "Edit", 120);
         this.editButton_.x = 4;
         this.editButton_.y = (TEXT_HEIGHT + 4);
         this.editButton_.addEventListener(MouseEvent.CLICK, this.onEdit);
         addChild(this.editButton_);
         this.editButton_.visible = _arg2;
-        this.closeButton_ = new DeprecatedTextButton(14, TextKey.VIEW_GUILD_BOARD_CLOSE, 120);
+        this.closeButton_ = new DeprecatedTextButton(14, "Close", 120);
         this.closeButton_.x = (this.w_ - 124);
         this.closeButton_.y = (TEXT_HEIGHT + 4);
         this.closeButton_.addEventListener(MouseEvent.CLICK, this.onClose);

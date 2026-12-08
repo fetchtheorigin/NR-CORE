@@ -30,7 +30,7 @@ public class WebLoginDialogForced extends Frame {
     private var registerText:DeprecatedClickableText;
 
     public function WebLoginDialogForced(_arg1:Boolean = false) {
-        super(TextKey.WEB_LOGIN_DIALOG_TITLE, "", TextKey.WEB_LOGIN_DIALOG_RIGHT);
+        super(TextKey.WEB_LOGIN_DIALOG_TITLE, "", "Log in");
         this.makeUI();
         if (_arg1) {
             addChild(this.getText("Attention!", -165, -85).setColor(0xFF0000));
@@ -47,9 +47,9 @@ public class WebLoginDialogForced extends Frame {
         addTextInputField(this.email);
         this.password = new TextInputField(TextKey.WEB_LOGIN_DIALOG_PASSWORD, true);
         addTextInputField(this.password);
-        this.forgotText = new DeprecatedClickableText(12, false, TextKey.WEB_LOGIN_DIALOG_FORGOT);
+        this.forgotText = new DeprecatedClickableText(12, false, "Forgot password?");
         addNavigationText(this.forgotText);
-        this.registerText = new DeprecatedClickableText(12, false, TextKey.WEB_LOGIN_DIALOG_REGISTER);
+        this.registerText = new DeprecatedClickableText(12, false, "Register");
         addNavigationText(this.registerText);
         rightButton_.addEventListener(MouseEvent.CLICK, this.onSignIn);
         addEventListener(KeyboardEvent.KEY_DOWN, this.onKeyDown);

@@ -47,7 +47,7 @@ public class GuildRegisterPanel extends Panel {
             }).setPrefix('<p align="center">').setPostfix("</p>"));
             this.title_.y = 0;
             addChild(this.title_);
-            this.button_ = new DeprecatedTextButton(16, TextKey.GUILD_REGISTER_PANEL_RENOUNCE);
+            this.button_ = new DeprecatedTextButton(16, "Renounce");
             this.button_.addEventListener(MouseEvent.CLICK, this.onRenounceClick);
             this.waiter.push(DeprecatedTextButton(this.button_).textChanged);
             addChild(this.button_);
@@ -56,7 +56,7 @@ public class GuildRegisterPanel extends Panel {
             this.title_.setStringBuilder(new LineBuilder().setParams(TextKey.GUILD_REGISTER_PANEL_CREATE).setPrefix('<p align="center">').setPostfix("</p>"));
             this.title_.y = 0;
             addChild(this.title_);
-            _local4 = new LegacyBuyButton(TextKey.GUILD_REGISTER_PANEL_BUY, 16, Parameters.GUILD_CREATION_PRICE, Currency.FAME);
+            _local4 = new LegacyBuyButton("Create {cost}", 16, Parameters.GUILD_CREATION_PRICE, Currency.FAME);
             _local4.addEventListener(MouseEvent.CLICK, this.onCreateClick);
             this.waiter.push(_local4.readyForPlacement);
             addChild(_local4);

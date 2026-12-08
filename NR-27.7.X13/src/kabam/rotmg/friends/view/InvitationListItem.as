@@ -44,14 +44,14 @@ public class InvitationListItem extends FListItem {
         _local3 = StaticInjectorContext.getInjector().getInstance(IconButtonFactory);
         var _local4:BitmapData = AssetLibrary.getImageFromSet("lofiInterfaceBig", 11);
         _local4.colorTransform(_local4.rect, new ColorTransform(0, 1, 0, 1, 182, 0xFF, 160, 0));
-        this._acceptButton = _local3.create(_local4, TextKey.GUILD_ACCEPT, "", "");
+        this._acceptButton = _local3.create(_local4, "Accept", "", "");
         this._acceptButton.x = (this.width - 200);
         this._acceptButton.y = 11;
         this._acceptButton.addEventListener(MouseEvent.CLICK, this.onAcceptClicked);
         addChild(this._acceptButton);
         _local4 = AssetLibrary.getImageFromSet("lofiInterfaceBig", 12);
         _local4.colorTransform(_local4.rect, new ColorTransform(1, 0, 0, 1, 0xFF, 188, 188, 0));
-        this._rejectButton = _local3.create(_local4, TextKey.GUILD_REJECTION, "", "");
+        this._rejectButton = _local3.create(_local4, "Reject", "", "");
         this._rejectButton.x = (this.width - 110);
         this._rejectButton.y = 11;
         this._rejectButton.addEventListener(MouseEvent.CLICK, this.onRejectClicked);

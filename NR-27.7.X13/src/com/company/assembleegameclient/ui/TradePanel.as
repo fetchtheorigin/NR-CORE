@@ -6,7 +6,6 @@ import flash.events.Event;
 import flash.events.MouseEvent;
 
 import kabam.rotmg.messaging.impl.incoming.TradeStart;
-import kabam.rotmg.text.model.TextKey;
 
 public class TradePanel extends Sprite {
 
@@ -31,7 +30,7 @@ public class TradePanel extends Sprite {
         this.yourInv_.x = 14;
         this.yourInv_.y = 174;
         addChild(this.yourInv_);
-        this.cancelButton_ = new DeprecatedTextButton(16, TextKey.PLAYERMENU_CANCEL, 80);
+        this.cancelButton_ = new DeprecatedTextButton(16, "Cancel", 80);
         this.cancelButton_.addEventListener(MouseEvent.CLICK, this.onCancelClick);
         this.cancelButton_.textChanged.addOnce(this.onCancelTextChanged);
         addChild(this.cancelButton_);

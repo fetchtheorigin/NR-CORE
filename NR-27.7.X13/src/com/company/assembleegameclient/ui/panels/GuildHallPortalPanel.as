@@ -42,7 +42,7 @@ public class GuildHallPortalPanel extends Panel {
         this.nameText_.y = 6;
         addChild(this.nameText_);
         if (((!((_local3.guildName_ == null))) && ((_local3.guildName_.length > 0)))) {
-            this.enterButton_ = new DeprecatedTextButton(16, TextKey.PANEL_ENTER);
+            this.enterButton_ = new DeprecatedTextButton(16, "Enter");
             this.enterButton_.addEventListener(MouseEvent.CLICK, this.onEnterSpriteClick);
             addChild(this.enterButton_);
             this.waiter.push(this.enterButton_.textChanged);

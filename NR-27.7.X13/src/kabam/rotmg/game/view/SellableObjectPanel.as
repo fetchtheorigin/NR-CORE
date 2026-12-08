@@ -63,7 +63,7 @@ public class SellableObjectPanel extends Panel implements TooltipAble {
         addChild(this.icon_);
         this.bitmap_ = new Bitmap(null);
         this.icon_.addChild(this.bitmap_);
-        this.buyButton_ = new LegacyBuyButton(TextKey.SELLABLEOBJECTPANEL_BUY, 16, 0, Currency.INVALID);
+        this.buyButton_ = new LegacyBuyButton("Buy {cost}", 16, 0, Currency.INVALID);
         this.buyButton_.addEventListener(MouseEvent.CLICK, this.onBuyButtonClick);
         addChild(this.buyButton_);
         this.setOwner(_arg2);

@@ -28,7 +28,7 @@ public class KabamLoginView extends Frame {
     private var forgotText:DeprecatedClickableText;
 
     public function KabamLoginView() {
-        super("Kabam.com account transfer", TextKey.WEB_LOGIN_DIALOG_LEFT, TextKey.WEB_LOGIN_DIALOG_RIGHT);
+        super("Kabam.com account transfer", "Cancel", "Log in");
         this.makeUI();
         this.forgot = new NativeMappedSignal(this.forgotText, MouseEvent.CLICK);
         this.cancel = new NativeMappedSignal(leftButton_, MouseEvent.CLICK);
@@ -48,7 +48,7 @@ public class KabamLoginView extends Frame {
         addTextInputField(this.email);
         this.password = new TextInputField(TextKey.WEB_LOGIN_DIALOG_PASSWORD, true);
         addTextInputField(this.password);
-        this.forgotText = new DeprecatedClickableText(12, false, TextKey.WEB_LOGIN_DIALOG_FORGOT);
+        this.forgotText = new DeprecatedClickableText(12, false, "Forgot password?");
         addNavigationText(this.forgotText);
         rightButton_.addEventListener(MouseEvent.CLICK, this.onSignIn);
         addEventListener(KeyboardEvent.KEY_DOWN, this.onKeyDown);

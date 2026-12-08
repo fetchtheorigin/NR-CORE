@@ -25,7 +25,6 @@ import kabam.rotmg.build.api.BuildData;
 import kabam.rotmg.build.api.BuildEnvironment;
 import kabam.rotmg.core.StaticInjectorContext;
 import kabam.rotmg.dialogs.control.CloseDialogsSignal;
-import kabam.rotmg.text.model.TextKey;
 import kabam.rotmg.text.view.TextFieldDisplayConcrete;
 import kabam.rotmg.text.view.stringBuilder.LineBuilder;
 import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
@@ -142,7 +141,7 @@ public class TOSPopup extends Sprite {
     }
 
     private function makeButton():void {
-        this.buttonAccept = new DeprecatedTextButton(16, TextKey.TRADE_ACCEPT);
+        this.buttonAccept = new DeprecatedTextButton(16, "Accept");
         this.buttonAccept.addEventListener(MouseEvent.CLICK, this.onLeftButtonClick);
     }
 

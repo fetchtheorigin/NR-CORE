@@ -1,4 +1,5 @@
 ﻿package com.company.assembleegameclient.ui {
+import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
 import com.company.assembleegameclient.sound.SoundEffectLibrary;
 
 import flash.display.Sprite;
@@ -6,7 +7,6 @@ import flash.events.MouseEvent;
 import flash.filters.DropShadowFilter;
 
 import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
 
 public class ClickableTextBase extends Sprite {
 
@@ -16,7 +16,7 @@ public class ClickableTextBase extends Sprite {
     public function ClickableTextBase(_arg1:int, _arg2:Boolean, _arg3:String) {
         this.text_ = this.makeText().setSize(_arg1).setColor(0xFFFFFF);
         this.text_.setBold(_arg2);
-        this.text_.setStringBuilder(new LineBuilder().setParams(_arg3));
+        this.text_.setStringBuilder(new StaticStringBuilder(_arg3));
         addChild(this.text_);
         this.text_.filters = [new DropShadowFilter(0, 0, 0)];
         addEventListener(MouseEvent.MOUSE_OVER, this.onMouseOver);
@@ -38,7 +38,7 @@ public class ClickableTextBase extends Sprite {
     }
 
     public function makeStatic(_arg1:String):void {
-        this.text_.setStringBuilder(new LineBuilder().setParams(_arg1));
+        this.text_.setStringBuilder(new StaticStringBuilder(_arg1));
         this.setDefaultColor(0xB3B3B3);
         mouseEnabled = false;
         mouseChildren = false;

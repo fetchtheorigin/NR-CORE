@@ -35,10 +35,10 @@ public class TradeRequestPanel extends Panel {
         this.title_.filters = [new DropShadowFilter(0, 0, 0)];
         this.title_.y = 0;
         addChild(this.title_);
-        this.rejectButton_ = new DeprecatedTextButton(16, TextKey.TRADE_REJECT);
+        this.rejectButton_ = new DeprecatedTextButton(16, "Reject");
         this.rejectButton_.addEventListener(MouseEvent.CLICK, this.onRejectClick);
         addChild(this.rejectButton_);
-        this.acceptButton_ = new DeprecatedTextButton(16, TextKey.TRADE_ACCEPT);
+        this.acceptButton_ = new DeprecatedTextButton(16, "Accept");
         this.acceptButton_.addEventListener(MouseEvent.CLICK, this.onAcceptClick);
         addChild(this.acceptButton_);
         this.timer_ = new Timer((20 * 1000), 1);

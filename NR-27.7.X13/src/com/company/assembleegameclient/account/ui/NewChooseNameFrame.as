@@ -13,7 +13,7 @@ public class NewChooseNameFrame extends Frame {
     private var name_:TextInputField;
 
     public function NewChooseNameFrame() {
-        super(TextKey.CHOOSE_NAME_TITLE, TextKey.FRAME_CANCEL, TextKey.CHOOSE_NAME_CHOOSE);
+        super(TextKey.CHOOSE_NAME_TITLE, "Cancel", "Choose");
         this.name_ = new TextInputField(TextKey.NEWCHOOSENAMEFRAME_NAME, false);
         this.name_.inputText_.restrict = "A-Za-z";
         var _local1:int = 10;

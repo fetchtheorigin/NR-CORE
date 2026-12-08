@@ -13,7 +13,6 @@ import kabam.rotmg.application.api.ApplicationSetup;
 import kabam.rotmg.core.StaticInjectorContext;
 import kabam.rotmg.editor.view.components.savedialog.TagsInputField;
 import kabam.rotmg.fortune.components.TimerCallback;
-import kabam.rotmg.text.model.TextKey;
 
 import org.osflash.signals.Signal;
 
@@ -32,7 +31,7 @@ public class SubmitMapForm extends Frame {
     var checkbox:CheckBoxField;
 
     public function SubmitMapForm(_arg1:String, _arg2:Object, _arg3:Account) {
-        super("SubmitMapForm.Title", TextKey.FRAME_CANCEL, TextKey.WEB_CHANGE_PASSWORD_RIGHT, 300);
+        super("SubmitMapForm.Title", "Cancel", "Submit", 300);
         cancel = new Signal();
         this.account = _arg3;
         this.mapjm = _arg1;

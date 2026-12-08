@@ -17,10 +17,10 @@ public class WebForgotPasswordDialog extends Frame {
     private var registerText:DeprecatedClickableText;
 
     public function WebForgotPasswordDialog() {
-        super("WebForgotPasswordDialog.title", "WebForgotPasswordDialog.leftButton", "WebForgotPasswordDialog.rightButton");
+        super("WebForgotPasswordDialog.title", "Cancel", "Submit");
         this.emailInput = new TextInputField("WebForgotPasswordDialog.email", false);
         addTextInputField(this.emailInput);
-        this.registerText = new DeprecatedClickableText(12, false, "WebForgotPasswordDialog.register");
+        this.registerText = new DeprecatedClickableText(12, false, "Register");
         addNavigationText(this.registerText);
         rightButton_.addEventListener(MouseEvent.CLICK, this.onSubmit);
         this.cancel = new NativeMappedSignal(leftButton_, MouseEvent.CLICK);

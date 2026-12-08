@@ -41,11 +41,11 @@ public class GuildInvitePanel extends Panel {
         this.guildNameText_.filters = [new DropShadowFilter(0, 0, 0)];
         this.guildNameText_.y = 20;
         addChild(this.guildNameText_);
-        this.rejectButton_ = new DeprecatedTextButton(16, TextKey.GUILD_REJECTION);
+        this.rejectButton_ = new DeprecatedTextButton(16, "Reject");
         this.rejectButton_.addEventListener(MouseEvent.CLICK, this.onRejectClick);
         this.waiter.push(this.rejectButton_.textChanged);
         addChild(this.rejectButton_);
-        this.acceptButton_ = new DeprecatedTextButton(16, TextKey.GUILD_ACCEPT);
+        this.acceptButton_ = new DeprecatedTextButton(16, "Accept");
         this.acceptButton_.addEventListener(MouseEvent.CLICK, this.onAcceptClick);
         this.waiter.push(this.acceptButton_.textChanged);
         addChild(this.acceptButton_);

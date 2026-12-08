@@ -102,7 +102,7 @@ public class FriendListMediator extends Mediator {
                 _local3.callback = this.removeFriendCallback;
                 _local4 = TextKey.FRIEND_REMOVE_TITLE;
                 _local5 = TextKey.FRIEND_REMOVE_TEXT;
-                this.openDialog.dispatch(new FriendUpdateConfirmDialog(_local4, _local5, TextKey.FRAME_CANCEL, TextKey.FRIEND_REMOVE_BUTTON, _local3, {"name": _local3.target}));
+                this.openDialog.dispatch(new FriendUpdateConfirmDialog(_local4, _local5, "Cancel", "Remove", _local3, {"name": _local3.target}));
                 return;
             case FriendConstant.ACCEPT:
                 _local3.callback = this.acceptInvitationCallback;
@@ -114,7 +114,7 @@ public class FriendListMediator extends Mediator {
                 _local3.callback = this.blockInvitationCallback;
                 _local4 = TextKey.FRIEND_BLOCK_TITLE;
                 _local5 = TextKey.FRIEND_BLOCK_TEXT;
-                this.openDialog.dispatch(new FriendUpdateConfirmDialog(_local4, _local5, TextKey.FRAME_CANCEL, TextKey.FRIEND_BLOCK_BUTTON, _local3, {"name": _local3.target}));
+                this.openDialog.dispatch(new FriendUpdateConfirmDialog(_local4, _local5, "Cancel", "Block", _local3, {"name": _local3.target}));
                 return;
             case FriendConstant.WHISPER:
                 this.whisperCallback(_arg2);

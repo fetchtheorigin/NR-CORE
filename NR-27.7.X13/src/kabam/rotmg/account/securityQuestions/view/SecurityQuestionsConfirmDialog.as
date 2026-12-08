@@ -16,7 +16,7 @@ public class SecurityQuestionsConfirmDialog extends Frame {
     public function SecurityQuestionsConfirmDialog(_arg1:Array, _arg2:Array) {
         this.questionsList = _arg1;
         this.answerList = _arg2;
-        super(TextKey.SECURITY_QUESTIONS_CONFIRM_TITLE, TextKey.SECURITY_QUESTIONS_CONFIRM_LEFT_BUTTON, TextKey.SECURITY_QUESTIONS_CONFIRM_RIGHT_BUTTON);
+        super(TextKey.SECURITY_QUESTIONS_CONFIRM_TITLE, "Back", "Confirm");
         this.createAssets();
     }
 

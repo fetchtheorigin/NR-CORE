@@ -52,7 +52,7 @@ public class ErrorDialog extends Sprite {
         super();
         var _local2:String = ["An error has occured:", _arg1].join("\n");
         this.stageProxy = new StageProxy(this);
-        this._makeUIAndAdd(_local2, "D'oh, this isn't good", "ErrorWindow.buttonOK", null);
+        this._makeUIAndAdd(_local2, "D'oh, this isn't good", "OK", null);
         this.makeUIAndAdd();
         this.uiWaiter.complete.addOnce(this.onComplete);
         addChild(this.box_);

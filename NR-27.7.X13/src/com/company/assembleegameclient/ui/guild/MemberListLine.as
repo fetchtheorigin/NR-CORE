@@ -139,7 +139,7 @@ class MemberListLine extends Sprite {
 
     private function onPromote(_arg1:MouseEvent):void {
         var _local2:String = GuildUtil.rankToString(GuildUtil.promotedRank(this.rank_));
-        var _local3:Dialog = new Dialog("", "", TextKey.PROMOTE_LEFTBUTTON, TextKey.PROMOTE_RIGHTBUTTON, "/promote");
+        var _local3:Dialog = new Dialog("", "", "Cancel", "Promote", "/promote");
         _local3.setTextParams(TextKey.PROMOTE_TEXT, {
             "name": this.name_,
             "rank": _local2
@@ -157,7 +157,7 @@ class MemberListLine extends Sprite {
 
     private function onDemote(_arg1:MouseEvent):void {
         var _local2:String = GuildUtil.rankToString(GuildUtil.demotedRank(this.rank_));
-        var _local3:Dialog = new Dialog("", "", TextKey.DEMOTE_LEFT, TextKey.DEMOTE_RIGHT, "/demote");
+        var _local3:Dialog = new Dialog("", "", "Cancel", "Demote", "/demote");
         _local3.setTextParams(TextKey.DEMOTE_TEXT, {
             "name": this.name_,
             "rank": _local2
@@ -174,7 +174,7 @@ class MemberListLine extends Sprite {
     }
 
     private function onRemove(_arg1:MouseEvent):void {
-        var _local2:Dialog = new Dialog("", "", TextKey.REMOVE_LEFT, TextKey.REMOVE_RIGHT, "/removeFromGuild");
+        var _local2:Dialog = new Dialog("", "", "Cancel", "Remove", "/removeFromGuild");
         _local2.setTextParams(TextKey.REMOVE_TEXT, {"name": this.name_});
         _local2.setTitleStringBuilder(new LineBuilder().setParams(TextKey.REMOVE_TITLE, {"name": this.name_}));
         _local2.addEventListener(Dialog.LEFT_BUTTON, this.onCancelDialog);

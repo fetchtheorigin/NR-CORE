@@ -20,7 +20,6 @@ import kabam.rotmg.editor.model.TextureData;
 import kabam.rotmg.editor.view.components.savedialog.NameInputField;
 import kabam.rotmg.editor.view.components.savedialog.TagsInputField;
 import kabam.rotmg.editor.view.components.savedialog.TypeInputField;
-import kabam.rotmg.text.model.TextKey;
 
 import org.osflash.signals.Signal;
 
@@ -68,12 +67,12 @@ public class SaveTextureDialog extends Sprite {
         this.tagsInput_.x = 20;
         this.tagsInput_.y = 180;
         this.box.addChild(this.tagsInput_);
-        this.saveButton_ = new StaticTextButton(16, TextKey.SAVETEXTUREDIALOG_SAVE, 120);
+        this.saveButton_ = new StaticTextButton(16, "Save", 120);
         this.saveButton_.x = ((WIDTH - this.saveButton_.width) - 20);
         this.saveButton_.y = 330;
         this.saveButton_.addEventListener(MouseEvent.CLICK, this.onSaveClick);
         this.box.addChild(this.saveButton_);
-        this.cancelButton_ = new StaticTextButton(16, TextKey.SAVETEXTUREDIALOG_CANCEL, 120);
+        this.cancelButton_ = new StaticTextButton(16, "Cancel", 120);
         this.cancelButton_.x = (((WIDTH - this.saveButton_.width) - this.cancelButton_.width) - 40);
         this.cancelButton_.y = 330;
         this.cancelButton_.addEventListener(MouseEvent.CLICK, this.onCancelClick);

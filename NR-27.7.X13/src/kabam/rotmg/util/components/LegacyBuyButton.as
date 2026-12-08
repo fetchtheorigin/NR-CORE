@@ -18,7 +18,6 @@ import flash.filters.ColorMatrixFilter;
 
 import kabam.rotmg.assets.services.IconFactory;
 import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
 import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
 import kabam.rotmg.text.view.stringBuilder.StringBuilder;
 import kabam.rotmg.ui.view.SignalWaiter;
@@ -43,7 +42,6 @@ public class LegacyBuyButton extends BuyButton {
     public var prefix:String;
     public var text:TextFieldDisplayConcrete;
     private var staticStringBuilder:StaticStringBuilder;
-    private var lineBuilder:LineBuilder;
     public var icon:Bitmap;
     public var price:int = -1;
     public var currency:int = -1;
@@ -56,13 +54,11 @@ public class LegacyBuyButton extends BuyButton {
 
     public function LegacyBuyButton(_arg1:String, _arg2:int, _arg3:int, _arg4:int, _arg5:Boolean = false, _arg6:Boolean = false) {
         this.staticStringBuilder = new StaticStringBuilder("");
-        this.lineBuilder = new LineBuilder();
         super();
         this.prefix = _arg1;
         this.text = new TextFieldDisplayConcrete().setSize(_arg2).setColor(((_arg6) ? 15544368 : 0x363636)).setBold(true);
         this.waiter.push(this.text.textChanged);
-        var _local7:StringBuilder = (((_arg1) != "") ? this.lineBuilder.setParams(_arg1, {"cost": _arg3.toString()}) : this.staticStringBuilder.setString(_arg3.toString()));
-        this.text.setStringBuilder(_local7);
+        this.text.setStringBuilder(this.makeLabel(_arg3));
         this.waiter.complete.add(this.updateUI);
         this.waiter.complete.addOnce(this.readyForPlacementDispatch);
         addChild(this.text);
@@ -75,14 +71,16 @@ public class LegacyBuyButton extends BuyButton {
     }
 
     override public function setPrice(_arg1:int, _arg2:int):void {
-        var _local3:StringBuilder;
         if (((!((this.price == _arg1))) || (!((this.currency == _arg2))))) {
             this.price = _arg1;
             this.currency = _arg2;
-            _local3 = (((this.prefix) != "") ? this.lineBuilder.setParams(this.prefix, {"cost": _arg1.toString()}) : this.staticStringBuilder.setString(_arg1.toString()));
-            this.text.setStringBuilder(_local3);
+            this.text.setStringBuilder(this.makeLabel(_arg1));
             this.updateUI();
         }
+    }
+
+    private function makeLabel(price:int):StringBuilder {
+        return (this.staticStringBuilder.setString(((this.prefix) != "") ? this.prefix.replace("{cost}", price.toString()) : price.toString()));
     }
 
     public function setStringBuilder(_arg1:StringBuilder) {

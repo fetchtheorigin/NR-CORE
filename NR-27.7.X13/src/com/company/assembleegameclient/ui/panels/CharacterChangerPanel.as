@@ -11,7 +11,7 @@ import kabam.rotmg.text.model.TextKey;
 public class CharacterChangerPanel extends ButtonPanel {
 
     public function CharacterChangerPanel(_arg1:GameSprite) {
-        super(_arg1, TextKey.CHARACTER_CHANGER_TITLE, TextKey.CHARACTER_CHANGER_BUTTON);
+        super(_arg1, TextKey.CHARACTER_CHANGER_TITLE, "Change");
         addEventListener(Event.ADDED_TO_STAGE, this.onAddedToStage);
         addEventListener(Event.REMOVED_FROM_STAGE, this.onRemovedFromStage);
     }

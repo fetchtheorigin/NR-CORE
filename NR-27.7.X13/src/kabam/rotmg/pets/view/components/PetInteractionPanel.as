@@ -15,8 +15,8 @@ public class PetInteractionPanel extends Panel {
 
     private var icon:Bitmap;
     private var title:String = "Pets.petInteractionPanelTitle";
-    private var fuseButtonString:String = "Pets.petInteractionPanelFusePetButton";
-    private var feedPetText:String = "Pets.petInteractionPanelFeedPetButton";
+    private var fuseButtonString:String = "Fuse";
+    private var feedPetText:String = "Feed";
     private var objectType:int;
     var feedButton:DeprecatedTextButton;
     var fuseButton:DeprecatedTextButton;

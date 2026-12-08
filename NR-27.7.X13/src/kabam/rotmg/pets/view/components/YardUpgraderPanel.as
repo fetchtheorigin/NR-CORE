@@ -17,8 +17,8 @@ public class YardUpgraderPanel extends Panel {
     var infoButton:DeprecatedTextButton;
     var upgradeYardButton:DeprecatedTextButton;
     private var title:String = "Pets.caretakerPanelTitle";
-    private var infoButtonString:String = "Pets.caretakerPanelButtonInfo";
-    private var upgradeYardButtonString:String = "Pets.caretakerPanelButtonUpgrade";
+    private var infoButtonString:String = "Info";
+    private var upgradeYardButtonString:String = "Upgrade";
     var type:uint;
 
     public function YardUpgraderPanel(_arg1:GameSprite, _arg2:uint) {

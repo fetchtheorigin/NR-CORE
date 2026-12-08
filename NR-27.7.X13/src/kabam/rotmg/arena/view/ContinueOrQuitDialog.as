@@ -119,7 +119,7 @@ public class ContinueOrQuitDialog extends Sprite {
     }
 
     private function makeQuitButton():StaticTextButton {
-        var _local1:StaticTextButton = new StaticTextButton(15, TextKey.CONTINUE_OR_QUIT_EXIT);
+        var _local1:StaticTextButton = new StaticTextButton(15, "Exit");
         addChild(_local1);
         return (_local1);
     }

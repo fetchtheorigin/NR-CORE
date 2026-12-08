@@ -1,4 +1,5 @@
 ﻿package com.company.assembleegameclient.screens {
+import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
 import com.company.assembleegameclient.sound.SoundEffectLibrary;
 import com.company.util.MoreColorUtil;
 
@@ -36,7 +37,7 @@ public class TitleMenuOption extends Sprite {
         this.size = _arg2;
         this.isPulse = _arg3;
         this.textField.setSize(_arg2).setColor(0xFFFFFF).setBold(true);
-        this.setTextKey(_arg1);
+        this.setText(_arg1);
         this.originalWidth = width;
         this.originalHeight = height;
         this.activate();
@@ -84,9 +85,9 @@ public class TitleMenuOption extends Sprite {
         return (_local1);
     }
 
-    public function setTextKey(_arg1:String):void {
+    public function setText(_arg1:String):void {
         name = _arg1;
-        this.textField.setStringBuilder(new LineBuilder().setParams(_arg1));
+        this.textField.setStringBuilder(new StaticStringBuilder(_arg1));
     }
 
     public function setAutoSize(_arg1:String):void {

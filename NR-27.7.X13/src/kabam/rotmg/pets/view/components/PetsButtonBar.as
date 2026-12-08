@@ -17,8 +17,8 @@ public class PetsButtonBar extends Sprite {
     public var buttonTwoSignal:NativeSignal;
 
     public function PetsButtonBar() {
-        this.buttonOne = new DeprecatedTextButton(14, "buttonOne", 70);
-        this.buttonTwo = new DeprecatedTextButton(14, "buttonTwo", 70);
+        this.buttonOne = new DeprecatedTextButton(14, "Select", 70);
+        this.buttonTwo = new DeprecatedTextButton(14, "Cancel", 70);
         this.buttonOneSignal = new NativeSignal(this.buttonOne, MouseEvent.CLICK);
         this.buttonTwoSignal = new NativeSignal(this.buttonTwo, MouseEvent.CLICK);
         super();

@@ -12,7 +12,7 @@ public class SecurityQuestionsInfoDialog extends Frame {
     private var infoText:TextFieldDisplayConcrete;
 
     public function SecurityQuestionsInfoDialog() {
-        super(TextKey.SECURITY_QUESTIONS_INFO_DIALOG_TITLE, "", TextKey.SECURITY_QUESTIONS_INFO_DIALOG_RIGHT_BUTTON);
+        super(TextKey.SECURITY_QUESTIONS_INFO_DIALOG_TITLE, "", "Continue");
         this.displayPopupText();
     }
 

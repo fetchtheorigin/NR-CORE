@@ -29,7 +29,7 @@ public class ConfirmEmailModal extends Frame {
 
     public function ConfirmEmailModal() {
         this.register = new Signal(AccountData);
-        super(TextKey.VERIFY_WEB_ACCOUNT_DIALOG_TITLE, TextKey.REGISTER_WEB_ACCOUNT_DIALOG_LEFTBUTTON, TextKey.VERIFY_WEB_ACCOUNT_DIALOG_BUTTON);
+        super(TextKey.VERIFY_WEB_ACCOUNT_DIALOG_TITLE, "Cancel", "Send");
         this.positionAndStuff();
         removeChild(leftButton_);
         this.account = StaticInjectorContext.getInjector().getInstance(Account);

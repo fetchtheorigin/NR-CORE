@@ -45,7 +45,7 @@ public class FameView extends Sprite {
         addChild(new ScreenBase());
         addChild((this.infoContainer = new Sprite()));
         addChild((this.overlayContainer = new Bitmap()));
-        this.continueBtn = new TitleMenuOption(TextKey.OPTIONS_CONTINUE_BUTTON, 36, false);
+        this.continueBtn = new TitleMenuOption("continue", 36, false);
         this.continueBtn.setAutoSize(TextFieldAutoSize.CENTER);
         this.continueBtn.setVerticalAlign(TextFieldDisplayConcrete.MIDDLE);
         this.closed = new NativeMappedSignal(this.continueBtn, MouseEvent.CLICK);

@@ -48,7 +48,7 @@ public class ReskinPanel extends Panel {
     }
 
     private function makeButton():DeprecatedTextButton {
-        var _local1:DeprecatedTextButton = new DeprecatedTextButton(16, TextKey.RESKINPANEL_CHOOSE);
+        var _local1:DeprecatedTextButton = new DeprecatedTextButton(16, "Choose");
         _local1.textChanged.addOnce(this.onTextSet);
         addChild(_local1);
         return (_local1);

@@ -7,7 +7,6 @@ import flash.events.Event;
 import flash.events.MouseEvent;
 import flash.text.TextFormatAlign;
 
-import kabam.rotmg.text.model.TextKey;
 import kabam.rotmg.text.view.TextFieldDisplayConcrete;
 import kabam.rotmg.text.view.stringBuilder.LineBuilder;
 import kabam.rotmg.util.graphics.ButtonLayoutHelper;
@@ -88,7 +87,7 @@ public class PackageInfoDialog extends Sprite {
 
     private function makeCloseButton():DeprecatedTextButton {
         var _local1:DeprecatedTextButton;
-        _local1 = new DeprecatedTextButton(BUTTON_FONT, TextKey.CLOSE, BUTTON_WIDTH);
+        _local1 = new DeprecatedTextButton(BUTTON_FONT, "close", BUTTON_WIDTH);
         _local1.textChanged.addOnce(this.layoutButton);
         _local1.y = BUTTON_Y;
         addChild(_local1);

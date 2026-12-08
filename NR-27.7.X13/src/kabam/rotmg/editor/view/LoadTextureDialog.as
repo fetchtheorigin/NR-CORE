@@ -37,7 +37,6 @@ import kabam.rotmg.editor.view.components.loaddialog.SpriteSheet;
 import kabam.rotmg.editor.view.components.loaddialog.TagSearchField;
 import kabam.rotmg.editor.view.components.loaddialog.events.AddPictureEvent;
 import kabam.rotmg.editor.view.components.loaddialog.events.DeletePictureEvent;
-import kabam.rotmg.text.model.TextKey;
 import kabam.rotmg.text.view.StaticTextDisplay;
 import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
 
@@ -97,18 +96,18 @@ public class LoadTextureDialog extends Sprite {
         this.cancelButton_.x = ((WIDTH - this.cancelButton_.width) - 10);
         this.cancelButton_.y = 10;
         this.box_.addChild(this.cancelButton_);
-        this.searchButton_ = new StaticTextButton(16, TextKey.EDITOR_SEARCH, 120);
+        this.searchButton_ = new StaticTextButton(16, "Search", 120);
         this.searchButton_.x = ((WIDTH - this.searchButton_.width) - 20);
         this.searchButton_.y = 40;
         this.searchButton_.addEventListener(MouseEvent.CLICK, this.onSearchClick);
         this.box_.addChild(this.searchButton_);
-        this.prevButton_ = new StaticClickableText(16, true, TextKey.EDITOR_PREVIOUS);
+        this.prevButton_ = new StaticClickableText(16, true, "Previous");
         this.prevButton_.visible = false;
         this.prevButton_.x = 20;
         this.prevButton_.y = (HEIGHT - 50);
         this.prevButton_.addEventListener(MouseEvent.CLICK, this.onPrevClick);
         this.box_.addChild(this.prevButton_);
-        this.nextButton_ = new StaticClickableText(16, true, TextKey.EDITOR_NEXT);
+        this.nextButton_ = new StaticClickableText(16, true, "Next");
         this.nextButton_.text_.setAutoSize(TextFieldAutoSize.RIGHT);
         this.nextButton_.visible = false;
         this.nextButton_.x = (WIDTH - 20);
@@ -228,7 +227,7 @@ public class LoadTextureDialog extends Sprite {
             this.numBitmapsText_.filters = [new DropShadowFilter(0, 0, 0, 1, 8, 8, 1)];
             this.numBitmapsText_.y = (HEIGHT - 50);
             this.updateSpriteSheetText_.addChild(this.numBitmapsText_);
-            this.downloadButton_ = new StaticClickableText(16, true, TextKey.EDITOR_DOWNLOAD);
+            this.downloadButton_ = new StaticClickableText(16, true, "Download");
             this.downloadButton_.y = (HEIGHT - 50);
             this.downloadButton_.addEventListener(MouseEvent.CLICK, this.onDownloadClick);
             this.updateSpriteSheetText_.addChild(this.downloadButton_);

@@ -638,7 +638,7 @@ public class FortuneModal extends EmptyFrame {
     private function handleError():void {
         var _local1:OpenDialogSignal;
         _local1 = StaticInjectorContext.getInjector().getInstance(OpenDialogSignal);
-        var _local2:Dialog = new Dialog("MysteryBoxRollModal.purchaseFailedString", "MysteryBoxRollModal.pleaseTryAgainString", "MysteryBoxRollModal.okString", null, null);
+        var _local2:Dialog = new Dialog("MysteryBoxRollModal.purchaseFailedString", "MysteryBoxRollModal.pleaseTryAgainString", "OK", null, null);
         _local2.addEventListener(Dialog.LEFT_BUTTON, this.onErrorOk, false, 0, true);
         _local1.dispatch(_local2);
     }

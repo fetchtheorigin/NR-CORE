@@ -1,5 +1,4 @@
 ﻿package kabam.rotmg.classes.view {
-import com.company.assembleegameclient.constants.ScreenTypes;
 import com.company.assembleegameclient.screens.AccountScreen;
 import com.company.assembleegameclient.screens.TitleMenuOption;
 import com.company.rotmg.graphics.ScreenGraphic;
@@ -80,7 +79,7 @@ public class CharacterSkinView extends Sprite {
 
     private function makePlayButton():TitleMenuOption {
         var _local1:TitleMenuOption;
-        _local1 = new TitleMenuOption(ScreenTypes.PLAY, 36, false);
+        _local1 = new TitleMenuOption("play", 36, false);
         _local1.setAutoSize(TextFieldAutoSize.CENTER);
         _local1.setVerticalAlign(TextFieldDisplayConcrete.MIDDLE);
         _local1.x = (400 - (_local1.width / 2));
@@ -91,7 +90,7 @@ public class CharacterSkinView extends Sprite {
 
     private function makeBackButton():TitleMenuOption {
         var _local1:TitleMenuOption;
-        _local1 = new TitleMenuOption(ScreenTypes.BACK, 22, false);
+        _local1 = new TitleMenuOption("back", 22, false);
         _local1.setVerticalAlign(TextFieldDisplayConcrete.MIDDLE);
         _local1.x = 30;
         _local1.y = 550;

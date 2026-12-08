@@ -31,7 +31,7 @@ public class GuildChronicleScreen extends Sprite {
         addChild((this.container = new Sprite()));
         this.addList();
         addChild(new ScreenGraphic());
-        this.continueButton_ = new TitleMenuOption(TextKey.OPTIONS_CONTINUE_BUTTON, 36, false);
+        this.continueButton_ = new TitleMenuOption("continue", 36, false);
         this.continueButton_.setAutoSize(TextFieldAutoSize.CENTER);
         this.continueButton_.setVerticalAlign(TextFieldDisplayConcrete.MIDDLE);
         this.continueButton_.addEventListener(MouseEvent.CLICK, this.onContinueClick);
@@ -91,7 +91,7 @@ public class GuildChronicleScreen extends Sprite {
     }
 
     private function showError(_arg1:String):void {
-        var _local2:Dialog = new Dialog(TextKey.GUILD_CHRONICLE_LEFT, _arg1, TextKey.GUILD_CHRONICLE_RIGHT, null, "/guildError");
+        var _local2:Dialog = new Dialog(TextKey.GUILD_CHRONICLE_LEFT, _arg1, "OK", null, "/guildError");
         _local2.addEventListener(Dialog.LEFT_BUTTON, this.onErrorTextDone);
         stage.addChild(_local2);
     }

@@ -20,7 +20,7 @@ public class ConfirmReleaseDialog extends PetDialog implements DialogCloser {
     private var petVO:PetVO;
 
     public function ConfirmReleaseDialog(_arg1:PetVO) {
-        super(TextKey.PET_PANEL_CONFIRM_TITLE, TextKey.PET_PANEL_CONFIRM__SUBTEXT, TextKey.RELEASE, TextKey.FRAME_CANCEL, null);
+        super(TextKey.PET_PANEL_CONFIRM_TITLE, TextKey.PET_PANEL_CONFIRM__SUBTEXT, "Release", "Cancel", null);
         this.petVO = _arg1;
         this.addButtonBehavior();
     }

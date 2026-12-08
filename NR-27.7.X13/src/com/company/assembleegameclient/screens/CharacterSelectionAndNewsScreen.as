@@ -225,7 +225,7 @@ public class CharacterSelectionAndNewsScreen extends Sprite {
     }
 
     private function createChooseNameLink():void {
-        this.nameChooseLink_ = new DeprecatedClickableText(16, false, TextKey.CHARACTER_SELECTION_AND_NEWS_SCREEN_CHOOSE_NAME);
+        this.nameChooseLink_ = new DeprecatedClickableText(16, false, "choose name");
         this.nameChooseLink_.y = 50;
         this.nameChooseLink_.setAutoSize(TextFieldAutoSize.CENTER);
         this.nameChooseLink_.x = (this.getReferenceRectangle().width / 2);

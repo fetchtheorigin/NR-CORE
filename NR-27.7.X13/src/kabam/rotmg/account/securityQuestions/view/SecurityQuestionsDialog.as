@@ -18,7 +18,7 @@ public class SecurityQuestionsDialog extends Frame {
     public function SecurityQuestionsDialog(_arg1:Array, _arg2:Array) {
         this.errors = [];
         this.questionsList = _arg1;
-        super(TextKey.SECURITY_QUESTIONS_DIALOG_TITLE, "", TextKey.SECURITY_QUESTIONS_DIALOG_SAVE);
+        super(TextKey.SECURITY_QUESTIONS_DIALOG_TITLE, "", "Save");
         this.createAssets();
         if (_arg1.length == _arg2.length) {
             this.updateAnswers(_arg2);

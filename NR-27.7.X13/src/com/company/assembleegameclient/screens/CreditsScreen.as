@@ -46,7 +46,7 @@ public class CreditsScreen extends Sprite {
     }
 
     private function makeCloseButton():TitleMenuOption {
-        this.closeButton = new TitleMenuOption("Close.text", 36, false);
+        this.closeButton = new TitleMenuOption("close", 36, false);
         this.closeButton.setAutoSize(TextFieldAutoSize.CENTER);
         this.closeButton.addEventListener(MouseEvent.CLICK, this.onDoneClick);
         return (this.closeButton);

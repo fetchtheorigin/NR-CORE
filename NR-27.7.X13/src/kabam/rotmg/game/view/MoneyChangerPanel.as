@@ -16,7 +16,7 @@ public class MoneyChangerPanel extends ButtonPanel {
     public var triggered:Signal;
 
     public function MoneyChangerPanel(_arg1:GameSprite) {
-        super(_arg1, TextKey.MONEY_CHANGER_TITLE, TextKey.MONEY_CHANGER_BUTTON);
+        super(_arg1, TextKey.MONEY_CHANGER_TITLE, "Buy");
         this.triggered = new Signal();
         addEventListener(Event.ADDED_TO_STAGE, this.onAddedToStage);
         addEventListener(Event.REMOVED_FROM_STAGE, this.onRemovedFromStage);

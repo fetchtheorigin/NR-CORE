@@ -214,7 +214,7 @@ public class CharacterBox extends Sprite {
     }
 
     private function setBuyButton():void {
-        this.buyButton_ = new LegacyBuyButton(TextKey.BUY_FOR, 13, this.cost, Currency.GOLD);
+        this.buyButton_ = new LegacyBuyButton("Buy {cost}", 13, this.cost, Currency.GOLD);
         this.buyButton_.y = (this.buyButton_.y + this.graphic_.height);
         this.buyButton_.setWidth(this.graphic_.width);
         this.buyButtonClicked_ = new NativeSignal(this.buyButton_, MouseEvent.CLICK, MouseEvent);

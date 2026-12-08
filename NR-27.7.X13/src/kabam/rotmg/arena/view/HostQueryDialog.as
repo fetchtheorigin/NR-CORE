@@ -22,9 +22,9 @@ public class HostQueryDialog extends Sprite {
     public static const WIDTH:int = 274;
     public static const HEIGHT:int = 338;
     public static const TITLE:String = "ArenaQueryPanel.title";
-    public static const CLOSE:String = "Close.text";
+    public static const CLOSE:String = "close";
     public static const QUERY:String = "ArenaQueryDialog.info";
-    public static const BACK:String = "Screens.back";
+    public static const BACK:String = "back";
 
     private const layoutWaiter:SignalWaiter = makeDeferredLayout();
     private const container:DisplayObjectContainer = makeContainer();

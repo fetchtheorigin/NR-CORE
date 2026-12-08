@@ -28,7 +28,7 @@ public class WebLoginDialog extends Frame {
     private var rememberMeCheckbox:CheckBoxField;
 
     public function WebLoginDialog() {
-        super(TextKey.WEB_LOGIN_DIALOG_TITLE, TextKey.WEB_LOGIN_DIALOG_LEFT, TextKey.WEB_LOGIN_DIALOG_RIGHT);
+        super(TextKey.WEB_LOGIN_DIALOG_TITLE, "Cancel", "Log in");
         this.makeUI();
         this.forgot = new NativeMappedSignal(this.forgotText, MouseEvent.CLICK);
         this.register = new NativeMappedSignal(this.registerText, MouseEvent.CLICK);
@@ -43,9 +43,9 @@ public class WebLoginDialog extends Frame {
         addTextInputField(this.password);
         this.rememberMeCheckbox = new CheckBoxField("Remember me", false);
         this.rememberMeCheckbox.text_.y = 4;
-        this.forgotText = new DeprecatedClickableText(12, false, TextKey.WEB_LOGIN_DIALOG_FORGOT);
+        this.forgotText = new DeprecatedClickableText(12, false, "Forgot password?");
         addNavigationText(this.forgotText);
-        this.registerText = new DeprecatedClickableText(12, false, TextKey.WEB_LOGIN_DIALOG_REGISTER);
+        this.registerText = new DeprecatedClickableText(12, false, "Register");
         addNavigationText(this.registerText);
         rightButton_.addEventListener(MouseEvent.CLICK, this.onSignIn);
         addEventListener(KeyboardEvent.KEY_DOWN, this.onKeyDown);

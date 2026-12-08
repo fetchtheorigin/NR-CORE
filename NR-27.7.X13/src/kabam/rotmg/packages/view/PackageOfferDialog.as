@@ -15,7 +15,6 @@ import kabam.display.Loader.LoaderProxyConcrete;
 import kabam.lib.resizing.view.Resizable;
 import kabam.rotmg.packages.model.PackageInfo;
 import kabam.rotmg.pets.view.components.DialogCloseButton;
-import kabam.rotmg.text.model.TextKey;
 import kabam.rotmg.text.view.TextFieldDisplayConcrete;
 import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
 
@@ -62,7 +61,7 @@ public class PackageOfferDialog extends Sprite implements Resizable {
     }
 
     private function makeBuyNow():DeprecatedTextButton {
-        return (new DeprecatedTextButton(16, TextKey.PACKAGE_OFFER_DIALOG_BUY_NOW));
+        return (new DeprecatedTextButton(16, "Buy"));
     }
 
     private function makeTitle():TextFieldDisplayConcrete {

@@ -117,7 +117,7 @@ public class EditingScreen extends Sprite {
         this.filter.addEventListener(Event.CHANGE, this.onFilterChange);
         this.filter.enableDropDownFilter(true);
         this.filter.enableValueFilter(false);
-        this.returnButton_ = new TitleMenuOption("Screens.back", 18, false);
+        this.returnButton_ = new TitleMenuOption("back", 18, false);
         this.returnButton_.setAutoSize(TextFieldAutoSize.RIGHT);
         this.returnButton_.x = ((this.chooserDropDown_.x + this.chooserDropDown_.width) - 7);
         this.returnButton_.y = 2;

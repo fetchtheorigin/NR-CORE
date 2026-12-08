@@ -10,7 +10,7 @@ public class ZombifyDialog extends Sprite {
 
     public static const TITLE:String = "ZombifyDialog.title";
     public static const BODY:String = "ZombifyDialog.body";
-    public static const BUTTON:String = "ZombifyDialog.button";
+    public static const BUTTON:String = "OK";
 
     public const closed:Signal = new Signal();
 

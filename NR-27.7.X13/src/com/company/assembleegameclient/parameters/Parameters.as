@@ -34,9 +34,9 @@ public class Parameters {
     public static const RANDOM_REALM_GAMEID:int = -3;
     public static const MAPTEST_GAMEID:int = -6;
     public static const MAX_SINK_LEVEL:Number = 18;
-    public static const TERMS_OF_USE_URL:String = "http://legal.decagames.io/tos";
-    public static const PRIVACY_POLICY_URL:String = "http://legal.decagames.io/privacy";
-    public static const USER_GENERATED_CONTENT_TERMS:String = "/UGDTermsofUse.html";
+    public static const TERMS_OF_USE_URL:String = "";
+    public static const PRIVACY_POLICY_URL:String = "";
+    public static const USER_GENERATED_CONTENT_TERMS:String = "";
     public static const RANDOM1:String = "B1A5ED";
     public static const RANDOM2:String = "612a806cac78114ba5013cb531";
     public static const RSA_PUBLIC_KEY:String = 

@@ -26,7 +26,7 @@ public class WebAccountDetailDialog extends Frame {
     private var headerText:String;
 
     public function WebAccountDetailDialog(_arg1:String = "WebAccountDetailDialog.title", _arg2:String = "WebAccountDetailDialog.loginText") {
-        super(_arg1, "", "WebAccountDetailDialog.rightButton");
+        super(_arg1, "", "Continue");
         this.headerText = _arg2;
         this.makeLoginText();
         this.makeEmailText();
@@ -50,7 +50,7 @@ public class WebAccountDetailDialog extends Frame {
         if (this.verifyEmail != null) {
             removeChild(this.verifyEmail);
         }
-        this.verifyEmail = new DeprecatedClickableText(12, false, "WebAccountDetailDialog.verify");
+        this.verifyEmail = new DeprecatedClickableText(12, false, "Verify email");
         addNavigationText(this.verifyEmail);
         this.verifyEmail.addEventListener(MouseEvent.CLICK, this.onVerifyEmail);
     }
@@ -59,7 +59,7 @@ public class WebAccountDetailDialog extends Frame {
         if (this.changeText != null) {
             removeChild(this.changeText);
         }
-        this.changeText = new DeprecatedClickableText(12, false, "WebAccountDetailDialog.changePassword");
+        this.changeText = new DeprecatedClickableText(12, false, "Change password");
         this.changeText.addEventListener(MouseEvent.CLICK, this.onChange);
         addNavigationText(this.changeText);
     }
@@ -72,7 +72,7 @@ public class WebAccountDetailDialog extends Frame {
         if (this.logoutText != null) {
             removeChild(this.logoutText);
         }
-        this.logoutText = new DeprecatedClickableText(12, false, "WebAccountDetailDialog.logout");
+        this.logoutText = new DeprecatedClickableText(12, false, "Log out");
         this.logoutText.addEventListener(MouseEvent.CLICK, this.onLogout);
         addNavigationText(this.logoutText);
     }
@@ -100,7 +100,7 @@ public class WebAccountDetailDialog extends Frame {
 
     private function onVerifyEmail(_arg1:MouseEvent):void {
         this.verify.dispatch();
-        this.verifyEmail.makeStatic("WebAccountDetailDialog.sent");
+        this.verifyEmail.makeStatic("Sent");
     }
 
 

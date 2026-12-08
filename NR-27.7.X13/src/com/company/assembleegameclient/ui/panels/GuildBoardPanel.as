@@ -14,7 +14,7 @@ import kabam.rotmg.text.model.TextKey;
 public class GuildBoardPanel extends ButtonPanel {
 
     public function GuildBoardPanel(_arg1:GameSprite) {
-        super(_arg1, TextKey.GUILD_BOARD_TITLE, TextKey.PANEL_VIEW_BUTTON);
+        super(_arg1, TextKey.GUILD_BOARD_TITLE, "View");
         addEventListener(Event.ADDED_TO_STAGE, this.onAddedToStage);
         addEventListener(Event.REMOVED_FROM_STAGE, this.onRemovedFromStage);
     }

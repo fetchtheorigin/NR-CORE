@@ -143,10 +143,9 @@ public class TitleView extends Sprite {
     }
 
     private function makeMigrateButton():void {
-        this.migrateButton = new TitleMenuOption("Want to migrate your Kabam.com account?", 16, false);
+        this.migrateButton = new TitleMenuOption("migrate account", 16, false);
         this.migrateButton.setAutoSize(TextFieldAutoSize.CENTER);
         this.kabamTransferClicked = new NativeMappedSignal(this.migrateButton, MouseEvent.CLICK);
-        this.migrateButton.setTextKey("Want to migrate your Kabam.com account?");
         this.migrateButton.x = 400;
         this.migrateButton.y = 500;
     }

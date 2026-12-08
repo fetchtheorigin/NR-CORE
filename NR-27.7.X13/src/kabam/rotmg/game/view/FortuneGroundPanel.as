@@ -65,8 +65,8 @@ public class FortuneGroundPanel extends Panel {
         addChild(this.icon_);
         this.bitmap_ = new Bitmap(null);
         this.icon_.addChild(this.bitmap_);
-        var _local5 = "FortuneGroundPanel.play";
-        var _local6 = "MysteryBoxPanel.checkBackLater";
+        var _local5 = "Play";
+        var _local6 = "Come Back Later";
         var _local7 = "FortuneGroundPanel.alchemist";
         var _local8:FortuneModel = _local3.getInstance(FortuneModel);
         var _local9:Account = _local3.getInstance(Account);

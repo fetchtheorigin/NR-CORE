@@ -6,8 +6,10 @@ rem is closed first and started again afterwards. Servers that were not running 
 rem
 rem Options (any order):  start    start both servers after the build, even if they were closed
 rem                       nopause  don't wait for a key press at the end (for scripts)
-rem The browser front end (node web\server.mjs) and the desktop client are left alone: the
-rem web server picks up the new SWF on the next page load, and Play.bat runs the new desktop one.
+rem Whenever servers are started afterwards, the browser front end (node web\server.mjs, port
+rem WEB_PORT or 8000) is started too if nothing is listening on its port. A front end that is
+rem already running is left alone: it serves the new SWF on the next page load.
+rem A running desktop client is left alone too; restart Play.bat to get the new build.
 setlocal
 set "ROOT=%~dp0"
 set "BIN=%ROOT%bin"
@@ -61,6 +63,7 @@ if "%RUN_WSERVER%"=="1" (
   echo Starting wServer.exe
   start "NR wServer" /d "%BIN%" "%BIN%\wServer.exe"
 )
+if "%RUN_SERVER%%RUN_WSERVER%" neq "00" call :startWeb
 echo.
 if defined FAILED (
   echo BUILD FAILED: %FAILED%. See the errors above.
@@ -78,6 +81,23 @@ if errorlevel 1 (
   echo %~1.exe is running; it will be closed for the build and started again.
   exit /b 1
 )
+exit /b 0
+
+rem Starts the browser front end unless something already listens on its port.
+:startWeb
+set "PORT=%WEB_PORT%"
+if not defined PORT set "PORT=8000"
+powershell -NoProfile -Command "$c = New-Object Net.Sockets.TcpClient; try { $c.Connect('127.0.0.1', %PORT%); exit 1 } catch { exit 0 } finally { $c.Close() }"
+if errorlevel 1 (
+  echo Browser front end is already running on port %PORT%.
+  exit /b 0
+)
+if not exist "%ROOT%web\node_modules\ws" (
+  echo Browser front end not started: run "npm install" in the web folder first.
+  exit /b 0
+)
+echo Starting browser front end on port %PORT%
+start "NR web" /d "%ROOT%web" node server.mjs
 exit /b 0
 
 rem Closes bin\<name>.exe from this repo and waits until it has exited.

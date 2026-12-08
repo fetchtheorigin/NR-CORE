@@ -1,6 +1,5 @@
 ﻿package com.company.assembleegameclient.screens {
 import com.company.assembleegameclient.appengine.SavedCharactersList;
-import com.company.assembleegameclient.constants.ScreenTypes;
 import com.company.assembleegameclient.objects.ObjectLibrary;
 import com.company.rotmg.graphics.ScreenGraphic;
 
@@ -49,7 +48,7 @@ public class NewCharacterScreen extends Sprite {
             return;
         }
         this.isInitialized = true;
-        this.backButton_ = new TitleMenuOption(ScreenTypes.BACK, 36, false);
+        this.backButton_ = new TitleMenuOption("back", 36, false);
         this.backButton_.addEventListener(MouseEvent.CLICK, this.onBackClick);
         this.backButton_.setVerticalAlign(TextFieldDisplayConcrete.MIDDLE);
         addChild(this.backButton_);

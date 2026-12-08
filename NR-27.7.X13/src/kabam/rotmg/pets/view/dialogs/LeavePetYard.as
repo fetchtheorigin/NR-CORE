@@ -7,7 +7,6 @@ import flash.events.Event;
 
 import kabam.rotmg.core.StaticInjectorContext;
 import kabam.rotmg.dialogs.control.CloseDialogsSignal;
-import kabam.rotmg.text.model.TextKey;
 
 public class LeavePetYard extends PetDialog {
 
@@ -17,7 +16,7 @@ public class LeavePetYard extends PetDialog {
     public function LeavePetYard(_arg1:GameSprite) {
         this.closeDialogSignal = StaticInjectorContext.getInjector().getInstance(CloseDialogsSignal);
         this.gameSprite = _arg1;
-        super("LeavePetYardDialog.title", "LeavePetYardDialog.text", TextKey.PET_DIALOG_REMAIN, TextKey.PET_DIALOG_LEAVE, null);
+        super("LeavePetYardDialog.title", "LeavePetYardDialog.text", "Stay", "Leave", null);
         addEventListener(Dialog.LEFT_BUTTON, this.onClose);
         addEventListener(Dialog.RIGHT_BUTTON, this.onExitToNexus);
         titleText_.setMultiLine(true);

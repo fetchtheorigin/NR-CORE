@@ -1,4 +1,5 @@
 ﻿package com.company.assembleegameclient.ui {
+import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
 import com.company.util.GraphicsUtil;
 
 import flash.display.CapsStyle;
@@ -14,10 +15,8 @@ import flash.events.MouseEvent;
 import flash.text.TextFieldAutoSize;
 import flash.utils.getTimer;
 
-import kabam.rotmg.text.model.TextKey;
 import kabam.rotmg.text.view.StaticTextDisplay;
 import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
 
 public class TradeButton extends BackgroundFilledText {
 
@@ -43,7 +42,7 @@ public class TradeButton extends BackgroundFilledText {
         this.myText = new StaticTextDisplay();
         this.myText.setAutoSize(TextFieldAutoSize.CENTER).setVerticalAlign(TextFieldDisplayConcrete.MIDDLE);
         this.myText.setSize(_arg1).setColor(0x363636).setBold(true);
-        this.myText.setStringBuilder(new LineBuilder().setParams(TextKey.PLAYERMENU_TRADE));
+        this.myText.setStringBuilder(new StaticStringBuilder("Trade"));
         w_ = (((_arg2) != 0) ? _arg2 : (this.myText.width + 12));
         this.h_ = (this.myText.height + 8);
         this.myText.x = (w_ / 2);
@@ -73,17 +72,17 @@ public class TradeButton extends BackgroundFilledText {
         this.lastResetTime_ = getTimer();
         this.state_ = COUNTDOWN_STATE;
         this.setEnabled(false);
-        this.setText(TextKey.PLAYERMENU_TRADE);
+        this.setText("Trade");
     }
 
     public function disable():void {
         this.state_ = DISABLED_STATE;
         this.setEnabled(false);
-        this.setText(TextKey.PLAYERMENU_TRADE);
+        this.setText("Trade");
     }
 
     private function setText(_arg1:String):void {
-        this.myText.setStringBuilder(new LineBuilder().setParams(_arg1));
+        this.myText.setStringBuilder(new StaticStringBuilder(_arg1));
     }
 
     private function setEnabled(_arg1:Boolean):void {
@@ -123,7 +122,7 @@ public class TradeButton extends BackgroundFilledText {
     private function onClick(_arg1:MouseEvent):void {
         this.state_ = WAITING_STATE;
         this.setEnabled(false);
-        this.setText(TextKey.PLAYERMENU_WAITING);
+        this.setText("Waiting");
     }
 
     private function newStatusBar():Sprite {

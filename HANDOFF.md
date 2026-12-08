@@ -35,7 +35,8 @@ Account `account.1` in Redis has `admin 1` and `rank 100`.
 - **Options**, in any order:
   - `RebuildAll.bat start` starts both servers afterwards either way.
   - `nopause` skips the closing pause, for use from other scripts.
-- **Left running:** the browser front end (`node web\server.mjs`) and a running desktop client. Reload the page, or restart `Play.bat`, to get the new client.
+- **Browser front end:** whenever the script starts any server, it also starts the browser front end (`node web\server.mjs`, in an "NR web" window) if nothing answers on its port (`WEB_PORT`, default 8000). A front end that is already running is left alone; reload the page to get the new client.
+- **Left running:** a running desktop client. Restart `Play.bat` to get the new client.
 
 ### Server
 

@@ -79,7 +79,7 @@ public class LanguageOptionOverlay extends ScreenBase {
 
     private function makeContinueButton():TitleMenuOption {
         var _local1:TitleMenuOption;
-        _local1 = new TitleMenuOption(TextKey.OPTIONS_CONTINUE_BUTTON, 36, false);
+        _local1 = new TitleMenuOption("continue", 36, false);
         _local1.setAutoSize(TextFieldAutoSize.CENTER);
         _local1.setVerticalAlign(TextFieldDisplayConcrete.MIDDLE);
         _local1.addEventListener(MouseEvent.CLICK, this.onContinueClick);

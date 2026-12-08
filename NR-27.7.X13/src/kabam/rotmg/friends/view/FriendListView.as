@@ -159,12 +159,12 @@ public class FriendListView extends Sprite implements DialogCloser {
         this._nameInput.y = 0;
         this._nameInput.addEventListener(FocusEvent.FOCUS_IN, this.onFocusIn);
         _local1.addChild(this._nameInput);
-        this._addButton = new DeprecatedTextButton(14, TextKey.FRIEND_ADD_BUTTON, 110);
+        this._addButton = new DeprecatedTextButton(14, "Invite", 110);
         this._addButton.y = 30;
         this._addButton.x = 253;
         this._addButton.addEventListener(MouseEvent.CLICK, this.onAddFriendClicked);
         _local1.addChild(this._addButton);
-        this._findButton = new DeprecatedTextButton(14, TextKey.EDITOR_SEARCH, 110);
+        this._findButton = new DeprecatedTextButton(14, "Search", 110);
         this._findButton.y = 30;
         this._findButton.x = 380;
         this._findButton.addEventListener(MouseEvent.CLICK, this.onSearchFriendClicked);

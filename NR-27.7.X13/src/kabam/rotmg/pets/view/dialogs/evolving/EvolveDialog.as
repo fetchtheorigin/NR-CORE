@@ -17,7 +17,7 @@ public class EvolveDialog extends PetDialog implements DialogCloser {
 
     public function EvolveDialog(_arg1:EvolveAnimation) {
         this.evolveAnimation = _arg1;
-        super("EvolveDialog.title", "", "ErrorDialog.ok", null, null);
+        super("EvolveDialog.title", "", "OK", null, null);
         this.closeDialogComponent.add(this, Dialog.LEFT_BUTTON);
         dialogWidth = (_arg1.width + 1);
     }

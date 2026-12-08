@@ -54,8 +54,7 @@ public class MysteryBoxRollModal extends Sprite {
     private const ROLL_STATE:int = 1;
     private const IDLE_STATE:int = 0;
     private const iconSize:Number = 160;
-    private const playAgainString:String = "MysteryBoxRollModal.playAgainString";
-    private const playAgainXTimesString:String = "MysteryBoxRollModal.playAgainXTimesString";
+    private const playAgainString:String = "Play Again {cost}";
     private const youWonString:String = "MysteryBoxRollModal.youWonString";
     private const rewardsInVaultString:String = "MysteryBoxRollModal.rewardsInVaultString";
 
@@ -194,10 +193,7 @@ public class MysteryBoxRollModal extends Sprite {
         else {
             this.boxButton.currency = _local3;
             this.boxButton.price = _local2;
-            this.boxButton.setStringBuilder(new LineBuilder().setParams(this.playAgainXTimesString, {
-                "cost": _local2.toString(),
-                "repeat": this.quantity_.toString()
-            }));
+            this.boxButton.setText("Play x" + this.quantity_ + " " + _local2);
         }
     }
 
@@ -466,7 +462,7 @@ public class MysteryBoxRollModal extends Sprite {
                     _local8 = LineBuilder.getLocalizedStringFromKey("MysteryBoxError.blockedForUser", {"date": _local16[1]});
                 }
             }
-            _local9 = new Dialog("MysteryBoxRollModal.purchaseFailedString", _local8, "MysteryBoxRollModal.okString", null, null);
+            _local9 = new Dialog("MysteryBoxRollModal.purchaseFailedString", _local8, "OK", null, null);
             _local9.addEventListener(Dialog.LEFT_BUTTON, this.onErrorOk);
             _local7.dispatch(_local9);
             _local10 = StaticInjectorContext.getInjector();

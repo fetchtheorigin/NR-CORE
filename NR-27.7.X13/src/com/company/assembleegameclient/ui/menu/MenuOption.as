@@ -1,4 +1,5 @@
 ﻿package com.company.assembleegameclient.ui.menu {
+import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
 import com.company.assembleegameclient.util.TextureRedrawer;
 import com.company.util.CachingColorTransformer;
 import com.company.util.MoreColorUtil;
@@ -11,7 +12,6 @@ import flash.filters.DropShadowFilter;
 import flash.geom.ColorTransform;
 
 import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
 
 public class MenuOption extends Sprite {
 
@@ -33,7 +33,7 @@ public class MenuOption extends Sprite {
         addChild(this.icon_);
         this.text_ = new TextFieldDisplayConcrete().setSize(18).setColor(_arg2);
         this.text_.setBold(true);
-        this.text_.setStringBuilder(new LineBuilder().setParams(_arg3));
+        this.text_.setStringBuilder(new StaticStringBuilder(_arg3));
         this.text_.filters = [new DropShadowFilter(0, 0, 0)];
         this.text_.x = 20;
         this.text_.y = -6;

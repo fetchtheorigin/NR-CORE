@@ -44,7 +44,7 @@ public class PetFormView extends PetInteractionView implements DialogCloser {
     public function PetFormView() {
         this.petPickerContainer = new Sprite();
         this.reskinContainer = new Sprite();
-        this.reskinButton = new DeprecatedTextButton(14, TextKey.PET_RESKIN_BUTTON_CHOOSE);
+        this.reskinButton = new DeprecatedTextButton(14, "Choose");
         this.reskinButtonClick = new NativeSignal(this.reskinButton, MouseEvent.CLICK);
         super();
     }

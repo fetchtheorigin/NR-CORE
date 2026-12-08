@@ -25,7 +25,7 @@ public class NewAbility extends PetDialog implements DialogCloser {
     public function NewAbility(_arg1:String) {
         this.abilityText = new TextFieldDisplayConcrete();
         this.ability = _arg1;
-        super("NewAbility.gratz", "NewAbility.text", "NewAbility.righteous", null, null);
+        super("NewAbility.gratz", "NewAbility.text", "OK", null, null);
         this.closeDialogComponent.add(this, Dialog.LEFT_BUTTON);
     }
 

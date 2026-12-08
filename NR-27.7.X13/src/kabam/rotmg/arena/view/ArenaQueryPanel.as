@@ -18,8 +18,8 @@ public class ArenaQueryPanel extends Panel {
     var infoButton:DeprecatedTextButton;
     var enterButton:DeprecatedTextButton;
     private var title:String = "ArenaQueryPanel.title";
-    private var infoButtonString:String = "Pets.caretakerPanelButtonInfo";
-    private var upgradeYardButtonString:String = "ArenaQueryPanel.leaderboard";
+    private var infoButtonString:String = "Info";
+    private var upgradeYardButtonString:String = "Leaderboard";
     private var waiter:SignalWaiter;
     var type:uint;
 

@@ -22,7 +22,7 @@ public class ConfirmDeleteCharacterDialog extends Sprite {
     }
 
     public function setText(_arg1:String, _arg2:String):void {
-        var _local3:Dialog = new Dialog(TextKey.CONFIRMDELETE_VERIFYDELETION, "", TextKey.CONFIRMDELETE_CANCEL, TextKey.CONFIRMDELETE_DELETE, "/deleteDialog");
+        var _local3:Dialog = new Dialog(TextKey.CONFIRMDELETE_VERIFYDELETION, "", "Cancel", "Delete", "/deleteDialog");
         _local3.setTextParams(TextKey.CONFIRMDELETECHARACTERDIALOG, {
             "name": _arg1,
             "displayID": _arg2

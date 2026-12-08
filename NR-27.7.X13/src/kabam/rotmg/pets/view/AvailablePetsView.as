@@ -31,7 +31,7 @@ public class AvailablePetsView extends Sprite {
         this.waitForTextChanged();
         this.addChildren();
         this.titleTextfield.setStringBuilder(new LineBuilder().setParams("Available Pets"));
-        this.buttonBar.buttonOne.setText("SELECT PET");
+        this.buttonBar.buttonOne.setText("Select");
         this.positionThis();
     }
 

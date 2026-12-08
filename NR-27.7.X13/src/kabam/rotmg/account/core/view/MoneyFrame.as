@@ -24,7 +24,7 @@ public class MoneyFrame extends Sprite {
     private static const TITLE:String = TextKey.MONEY_FRAME_TITLE;//"MoneyFrame.title"
     private static const PAYMENT_SUBTITLE:String = TextKey.MONEY_FRAME_PAYMENT;//"MoneyFrame.payment"
     private static const GOLD_SUBTITLE:String = TextKey.MONEY_FRAME_GOLD;//"MoneyFrame.gold"
-    private static const BUY_NOW:String = TextKey.MONEY_FRAME_BUY;//"MoneyFrame.buy"
+    private static const BUY_NOW:String = "Buy";
     private static const WIDTH:int = 550;
 
     public var buyNow:Signal;
@@ -50,7 +50,7 @@ public class MoneyFrame extends Sprite {
         this.addOffers();
         this.addBuyNowButton();
         addChild(this.frame);
-        this.addCancelButton(TextKey.MONEY_FRAME_RIGHT_BUTTON);
+        this.addCancelButton("Cancel");
         this.cancelButton.addEventListener(MouseEvent.CLICK, this.onCancel);
     }
 

@@ -41,7 +41,7 @@ public class PortalPanel extends Panel {
         this.nameText_.filters = [new DropShadowFilter(0, 0, 0)];
         addChild(this.nameText_);
         this.waiter.push(this.nameText_.textChanged);
-        this.enterButton_ = new DeprecatedTextButton(16, TextKey.PANEL_ENTER);
+        this.enterButton_ = new DeprecatedTextButton(16, "Enter");
         addChild(this.enterButton_);
         this.waiter.push(this.enterButton_.textChanged);
         this.fullText_ = new TextFieldDisplayConcrete().setSize(18).setColor(0xFF0000).setHTML(true).setBold(true).setAutoSize(TextFieldAutoSize.CENTER);

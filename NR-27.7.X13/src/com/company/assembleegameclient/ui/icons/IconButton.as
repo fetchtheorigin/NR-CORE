@@ -1,4 +1,5 @@
 ﻿package com.company.assembleegameclient.ui.icons {
+import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
 import com.company.assembleegameclient.parameters.Parameters;
 import com.company.assembleegameclient.ui.tooltip.TextToolTip;
 import com.company.assembleegameclient.util.TextureRedrawer;
@@ -44,7 +45,7 @@ public class IconButton extends Sprite implements TooltipAble {
         addChild(this.icon_);
         if (_arg2 != "") {
             this.label_ = new TextFieldDisplayConcrete().setColor(0xFFFFFF).setSize(14);
-            this.label_.setStringBuilder(new LineBuilder().setParams(_arg2));
+            this.label_.setStringBuilder(new StaticStringBuilder(_arg2));
             this.label_.x = ((this.icon_.x + this.icon_.width) - 8);
             this.label_.y = 0;
             addChild(this.label_);

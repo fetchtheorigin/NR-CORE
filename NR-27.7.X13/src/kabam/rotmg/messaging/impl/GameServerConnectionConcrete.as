@@ -2155,7 +2155,7 @@ public class GameServerConnectionConcrete extends GameServerConnection {
         }
         
         // correct version, display custom json dialog
-        dlg = new Dialog(errorMsg.title, errorMsg.description, "Ok", null, null);
+        dlg = new Dialog(errorMsg.title, errorMsg.description, "OK", null, null);
         dlg.addEventListener(Dialog.LEFT_BUTTON, this.onDoClientUpdate);
         this.gs_.addChild(dlg);
         this.retryConnection_ = false;
@@ -2190,7 +2190,7 @@ public class GameServerConnectionConcrete extends GameServerConnection {
     }
     
     private function handleIncorrectVersionFailureBasic(description:String):void {
-        var _local2:Dialog = new Dialog(TextKey.CLIENT_UPDATE_TITLE, "", TextKey.CLIENT_UPDATE_LEFT_BUTTON, null, "/clientUpdate");
+        var _local2:Dialog = new Dialog(TextKey.CLIENT_UPDATE_TITLE, "", "OK", null, "/clientUpdate");
         _local2.setTextParams(TextKey.CLIENT_UPDATE_DESCRIPTION, {
             "client": Parameters.BUILD_VERSION,
             "server": description

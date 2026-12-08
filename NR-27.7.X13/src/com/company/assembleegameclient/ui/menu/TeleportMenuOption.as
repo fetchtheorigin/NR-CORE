@@ -1,4 +1,5 @@
 ﻿package com.company.assembleegameclient.ui.menu {
+import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
 import com.company.assembleegameclient.objects.Player;
 import com.company.util.AssetLibrary;
 
@@ -7,9 +8,7 @@ import flash.events.Event;
 import flash.events.MouseEvent;
 import flash.geom.ColorTransform;
 
-import kabam.rotmg.text.model.TextKey;
 import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
 
 public class TeleportMenuOption extends MenuOption {
 
@@ -23,11 +22,11 @@ public class TeleportMenuOption extends MenuOption {
 
     public function TeleportMenuOption(_arg1:Player) {
         this.barMask = new Shape();
-        super(AssetLibrary.getImageFromSet("lofiInterface2", 3), 0xFFFFFF, TextKey.TELEPORTMENUOPTION_TITLE);
+        super(AssetLibrary.getImageFromSet("lofiInterface2", 3), 0xFFFFFF, "Teleport");
         this.player_ = _arg1;
         this.barText_ = new TextFieldDisplayConcrete().setSize(18).setColor(0xFFFFFF);
         this.barText_.setBold(true);
-        this.barText_.setStringBuilder(new LineBuilder().setParams(TextKey.TELEPORTMENUOPTION_TITLE));
+        this.barText_.setStringBuilder(new StaticStringBuilder("Teleport"));
         this.barText_.x = (this.barMask.x = text_.x);
         this.barText_.y = (this.barMask.y = text_.y);
         this.barText_.textChanged.add(this.onTextChanged);

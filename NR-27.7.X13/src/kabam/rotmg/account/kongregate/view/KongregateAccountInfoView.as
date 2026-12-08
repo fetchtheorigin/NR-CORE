@@ -17,7 +17,7 @@ import org.osflash.signals.natives.NativeMappedSignal;
 
 public class KongregateAccountInfoView extends Sprite implements AccountInfoView {
 
-    private static const REGISTER:String = TextKey.KONGREGATEACCOUNTINFOVIEW_REGISTER;//"KongregateAccountInfoView.register"
+    private static const REGISTER:String = "register";
     private static const FONT_SIZE:int = 18;
 
     private var _register:NativeMappedSignal;
