@@ -3,7 +3,7 @@ import com.company.assembleegameclient.map.Camera;
 
 import flash.display.IGraphicsData;
 
-import kabam.rotmg.fortune.services.FortuneModel;
+import rotmg.fortune.services.FortuneModel;
 
 public class FortuneTeller extends Character {
 

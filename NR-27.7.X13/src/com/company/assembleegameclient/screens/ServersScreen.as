@@ -7,13 +7,13 @@ import flash.display.Sprite;
 import flash.events.Event;
 import flash.filters.DropShadowFilter;
 
-import kabam.rotmg.servers.api.Server;
-import kabam.rotmg.text.model.TextKey;
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
-import kabam.rotmg.ui.view.ButtonFactory;
-import kabam.rotmg.ui.view.components.MenuOptionsBar;
-import kabam.rotmg.ui.view.components.ScreenBase;
+import rotmg.servers.api.Server;
+import rotmg.text.model.TextKey;
+import rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.ui.view.ButtonFactory;
+import rotmg.ui.view.components.MenuOptionsBar;
+import rotmg.ui.view.components.ScreenBase;
 
 import org.osflash.signals.Signal;
 

@@ -26,12 +26,12 @@ import flash.ui.Mouse;
 import flash.ui.MouseCursor;
 import flash.ui.MouseCursorData;
 
-import kabam.rotmg.text.model.TextKey;
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
-import kabam.rotmg.text.view.stringBuilder.StringBuilder;
-import kabam.rotmg.ui.UIUtils;
+import rotmg.text.model.TextKey;
+import rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.text.view.stringBuilder.StringBuilder;
+import rotmg.ui.UIUtils;
 
 public class Options extends Sprite {
 

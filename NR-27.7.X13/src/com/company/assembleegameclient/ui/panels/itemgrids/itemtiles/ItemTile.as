@@ -10,7 +10,7 @@ import flash.display.IGraphicsData;
 import flash.display.Shape;
 import flash.display.Sprite;
 
-import kabam.rotmg.constants.ItemConstants;
+import rotmg.constants.ItemConstants;
 
 public class ItemTile extends Sprite {
 

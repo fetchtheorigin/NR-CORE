@@ -7,9 +7,9 @@ import flash.display.Shape;
 import flash.display.Sprite;
 import flash.events.Event;
 
-import kabam.rotmg.account.core.Account;
-import kabam.rotmg.appengine.api.AppEngineClient;
-import kabam.rotmg.core.StaticInjectorContext;
+import rotmg.account.core.Account;
+import rotmg.appengine.api.AppEngineClient;
+import rotmg.core.StaticInjectorContext;
 
 public class GuildBoardWindow extends Sprite {
 

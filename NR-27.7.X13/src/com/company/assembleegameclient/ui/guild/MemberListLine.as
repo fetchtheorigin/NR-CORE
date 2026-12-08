@@ -13,13 +13,13 @@ import flash.filters.DropShadowFilter;
 import flash.geom.ColorTransform;
 import flash.text.TextFieldAutoSize;
 
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.dialogs.control.CloseDialogsSignal;
-import kabam.rotmg.dialogs.control.OpenDialogSignal;
-import kabam.rotmg.text.model.TextKey;
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.core.StaticInjectorContext;
+import rotmg.dialogs.control.CloseDialogsSignal;
+import rotmg.dialogs.control.OpenDialogSignal;
+import rotmg.text.model.TextKey;
+import rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
 
 class MemberListLine extends Sprite {
 

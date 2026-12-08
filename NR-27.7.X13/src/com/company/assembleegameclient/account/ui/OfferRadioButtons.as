@@ -8,9 +8,9 @@ import flash.display.DisplayObject;
 import flash.display.Sprite;
 import flash.events.MouseEvent;
 
-import kabam.lib.ui.api.Layout;
-import kabam.lib.ui.impl.VerticalLayout;
-import kabam.rotmg.account.core.model.MoneyConfig;
+import rotmg.lib.ui.api.Layout;
+import rotmg.lib.ui.impl.VerticalLayout;
+import rotmg.account.core.model.MoneyConfig;
 
 public class OfferRadioButtons extends Sprite {
 

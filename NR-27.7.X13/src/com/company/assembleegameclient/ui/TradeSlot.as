@@ -19,12 +19,12 @@ import flash.display.Shape;
 import flash.geom.Matrix;
 import flash.geom.Point;
 
-import kabam.rotmg.core.signals.HideTooltipsSignal;
-import kabam.rotmg.core.signals.ShowTooltipSignal;
-import kabam.rotmg.text.view.BitmapTextFactory;
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
-import kabam.rotmg.tooltips.HoverTooltipDelegate;
-import kabam.rotmg.tooltips.TooltipAble;
+import rotmg.core.signals.HideTooltipsSignal;
+import rotmg.core.signals.ShowTooltipSignal;
+import rotmg.text.view.BitmapTextFactory;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.tooltips.HoverTooltipDelegate;
+import rotmg.tooltips.TooltipAble;
 
 public class TradeSlot extends Slot implements TooltipAble {
 

@@ -8,10 +8,10 @@ import flash.events.Event;
 import flash.events.MouseEvent;
 import flash.geom.ColorTransform;
 
-import kabam.rotmg.core.signals.HideTooltipsSignal;
-import kabam.rotmg.core.signals.ShowTooltipSignal;
-import kabam.rotmg.tooltips.HoverTooltipDelegate;
-import kabam.rotmg.tooltips.TooltipAble;
+import rotmg.core.signals.HideTooltipsSignal;
+import rotmg.core.signals.ShowTooltipSignal;
+import rotmg.tooltips.HoverTooltipDelegate;
+import rotmg.tooltips.TooltipAble;
 
 public class PlayerGameObjectListItem extends GameObjectListItem implements TooltipAble {
 

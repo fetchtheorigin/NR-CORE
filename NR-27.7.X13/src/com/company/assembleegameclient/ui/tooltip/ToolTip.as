@@ -14,7 +14,7 @@ import flash.events.Event;
 import flash.events.MouseEvent;
 import flash.filters.DropShadowFilter;
 
-import kabam.rotmg.ui.view.SignalWaiter;
+import rotmg.ui.view.SignalWaiter;
 
 public class ToolTip extends Sprite {
 

@@ -1,8 +1,8 @@
 ﻿package com.company.assembleegameclient.ui.tooltip.slotcomparisons {
 import com.company.assembleegameclient.ui.tooltip.TooltipHelper;
 
-import kabam.rotmg.text.model.TextKey;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.text.model.TextKey;
+import rotmg.text.view.stringBuilder.LineBuilder;
 
 public class ShieldComparison extends SlotComparison {
 

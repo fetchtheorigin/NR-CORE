@@ -1,5 +1,5 @@
 ﻿package com.company.assembleegameclient.ui.menu {
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
 import com.company.assembleegameclient.objects.Player;
 import com.company.util.AssetLibrary;
 
@@ -8,7 +8,7 @@ import flash.events.Event;
 import flash.events.MouseEvent;
 import flash.geom.ColorTransform;
 
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.TextFieldDisplayConcrete;
 
 public class TeleportMenuOption extends MenuOption {
 

@@ -1,5 +1,5 @@
 ﻿package com.company.assembleegameclient.screens {
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
 import com.company.assembleegameclient.sound.SoundEffectLibrary;
 import com.company.util.MoreColorUtil;
 
@@ -10,8 +10,8 @@ import flash.filters.DropShadowFilter;
 import flash.geom.ColorTransform;
 import flash.utils.getTimer;
 
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.stringBuilder.LineBuilder;
 
 import org.osflash.signals.Signal;
 

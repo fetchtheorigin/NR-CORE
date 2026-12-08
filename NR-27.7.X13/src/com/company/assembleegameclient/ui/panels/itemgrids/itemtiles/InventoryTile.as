@@ -5,9 +5,9 @@ import flash.display.Bitmap;
 import flash.display.BitmapData;
 import flash.geom.Matrix;
 
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.text.view.BitmapTextFactory;
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.core.StaticInjectorContext;
+import rotmg.text.view.BitmapTextFactory;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
 
 public class InventoryTile extends InteractiveItemTile {
 

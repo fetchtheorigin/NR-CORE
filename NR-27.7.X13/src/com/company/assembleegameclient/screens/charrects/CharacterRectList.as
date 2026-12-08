@@ -10,12 +10,12 @@ import flash.display.Sprite;
 import flash.events.Event;
 import flash.events.MouseEvent;
 
-import kabam.rotmg.assets.services.CharacterFactory;
-import kabam.rotmg.classes.model.CharacterClass;
-import kabam.rotmg.classes.model.CharacterSkin;
-import kabam.rotmg.classes.model.ClassesModel;
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.core.model.PlayerModel;
+import rotmg.assets.services.CharacterFactory;
+import rotmg.classes.model.CharacterClass;
+import rotmg.classes.model.CharacterSkin;
+import rotmg.classes.model.ClassesModel;
+import rotmg.core.StaticInjectorContext;
+import rotmg.core.model.PlayerModel;
 
 import org.osflash.signals.Signal;
 import org.swiftsuspenders.Injector;

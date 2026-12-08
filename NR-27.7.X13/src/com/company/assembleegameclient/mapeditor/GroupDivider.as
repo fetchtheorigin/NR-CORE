@@ -6,8 +6,8 @@ import com.company.util.MoreStringUtil;
 
 import flash.utils.Dictionary;
 
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.core.model.PlayerModel;
+import rotmg.core.StaticInjectorContext;
+import rotmg.core.model.PlayerModel;
 
 public class GroupDivider {
 

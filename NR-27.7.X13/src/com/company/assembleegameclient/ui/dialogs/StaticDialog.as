@@ -18,10 +18,10 @@ import flash.events.MouseEvent;
 import flash.filters.DropShadowFilter;
 import flash.text.TextFieldAutoSize;
 
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
-import kabam.rotmg.text.view.stringBuilder.StringBuilder;
-import kabam.rotmg.ui.view.SignalWaiter;
+import rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.text.view.stringBuilder.StringBuilder;
+import rotmg.ui.view.SignalWaiter;
 
 public class StaticDialog extends Sprite {
 

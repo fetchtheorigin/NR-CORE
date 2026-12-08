@@ -7,10 +7,10 @@ import flash.display.Sprite;
 import flash.events.Event;
 import flash.events.MouseEvent;
 
-import kabam.rotmg.core.model.PlayerModel;
-import kabam.rotmg.game.view.CreditDisplay;
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.ui.view.components.ScreenBase;
+import rotmg.core.model.PlayerModel;
+import rotmg.game.view.CreditDisplay;
+import rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.ui.view.components.ScreenBase;
 
 import org.osflash.signals.Signal;
 

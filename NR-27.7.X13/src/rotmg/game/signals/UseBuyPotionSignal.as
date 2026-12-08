@@ -1,0 +1,13 @@
+﻿package rotmg.game.signals {
+import rotmg.game.model.UseBuyPotionVO;
+
+import org.osflash.signals.Signal;
+
+public class UseBuyPotionSignal extends Signal {
+
+    public function UseBuyPotionSignal() {
+        super(UseBuyPotionVO);
+    }
+
+}
+}

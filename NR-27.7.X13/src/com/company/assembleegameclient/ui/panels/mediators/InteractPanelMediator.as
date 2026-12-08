@@ -3,8 +3,8 @@ import com.company.assembleegameclient.objects.IInteractiveObject;
 import com.company.assembleegameclient.objects.Pet;
 import com.company.assembleegameclient.ui.panels.InteractPanel;
 
-import kabam.rotmg.core.model.MapModel;
-import kabam.rotmg.pets.data.PetsModel;
+import rotmg.core.model.MapModel;
+import rotmg.pets.data.PetsModel;
 
 import robotlegs.bender.bundles.mvcs.Mediator;
 

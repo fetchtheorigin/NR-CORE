@@ -10,7 +10,7 @@ import flash.events.Event;
 import flash.utils.Dictionary;
 import flash.utils.getTimer;
 
-import kabam.rotmg.messaging.impl.data.WorldPosData;
+import rotmg.messaging.impl.data.WorldPosData;
 
 public class ParticleModalMap extends Map {
 

@@ -3,10 +3,10 @@ import com.company.assembleegameclient.util.offer.Offer;
 
 import flash.net.URLVariables;
 
-import kabam.rotmg.account.core.Account;
-import kabam.rotmg.application.api.ApplicationSetup;
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.text.model.TextKey;
+import rotmg.account.core.Account;
+import rotmg.application.api.ApplicationSetup;
+import rotmg.core.StaticInjectorContext;
+import rotmg.text.model.TextKey;
 
 public class PaymentMethod {
 

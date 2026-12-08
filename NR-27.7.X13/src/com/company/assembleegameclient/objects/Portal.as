@@ -7,9 +7,9 @@ import com.company.assembleegameclient.ui.panels.PortalPanel;
 import flash.display.BitmapData;
 import flash.display.IGraphicsData;
 
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.text.view.BitmapTextFactory;
-import kabam.rotmg.text.view.stringBuilder.StringBuilder;
+import rotmg.core.StaticInjectorContext;
+import rotmg.text.view.BitmapTextFactory;
+import rotmg.text.view.stringBuilder.StringBuilder;
 
 public class Portal extends GameObject implements IInteractiveObject {
 

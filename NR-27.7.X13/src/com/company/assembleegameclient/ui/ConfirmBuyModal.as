@@ -6,15 +6,15 @@ import flash.display.Sprite;
 import flash.events.Event;
 import flash.events.MouseEvent;
 
-import kabam.rotmg.fortune.components.ItemWithTooltip;
-import kabam.rotmg.pets.util.PetsViewAssetFactory;
-import kabam.rotmg.pets.view.components.DialogCloseButton;
-import kabam.rotmg.pets.view.components.PopupWindowBackground;
-import kabam.rotmg.text.model.TextKey;
-import kabam.rotmg.text.view.TextFieldConcreteBuilder;
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.util.components.LegacyBuyButton;
-import kabam.rotmg.util.components.UIAssetsHelper;
+import rotmg.fortune.components.ItemWithTooltip;
+import rotmg.pets.util.PetsViewAssetFactory;
+import rotmg.pets.view.components.DialogCloseButton;
+import rotmg.pets.view.components.PopupWindowBackground;
+import rotmg.text.model.TextKey;
+import rotmg.text.view.TextFieldConcreteBuilder;
+import rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.util.components.LegacyBuyButton;
+import rotmg.util.components.UIAssetsHelper;
 
 import org.osflash.signals.Signal;
 import org.osflash.signals.natives.NativeSignal;

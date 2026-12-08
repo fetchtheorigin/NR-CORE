@@ -7,12 +7,12 @@ import flash.events.Event;
 import flash.events.IOErrorEvent;
 import flash.events.MouseEvent;
 
-import kabam.lib.json.JsonParser;
-import kabam.rotmg.account.core.Account;
-import kabam.rotmg.application.api.ApplicationSetup;
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.editor.view.components.savedialog.TagsInputField;
-import kabam.rotmg.fortune.components.TimerCallback;
+import rotmg.lib.json.JsonParser;
+import rotmg.account.core.Account;
+import rotmg.application.api.ApplicationSetup;
+import rotmg.core.StaticInjectorContext;
+import rotmg.editor.view.components.savedialog.TagsInputField;
+import rotmg.fortune.components.TimerCallback;
 
 import org.osflash.signals.Signal;
 

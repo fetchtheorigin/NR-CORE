@@ -8,11 +8,11 @@ import flash.events.MouseEvent;
 import flash.filters.DropShadowFilter;
 import flash.text.TextFieldAutoSize;
 
-import kabam.rotmg.text.model.TextKey;
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
-import kabam.rotmg.ui.view.components.ScreenBase;
-import kabam.rotmg.ui.view.components.dropdown.LocalizedDropDown;
+import rotmg.text.model.TextKey;
+import rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.ui.view.components.ScreenBase;
+import rotmg.ui.view.components.dropdown.LocalizedDropDown;
 
 import org.osflash.signals.Signal;
 

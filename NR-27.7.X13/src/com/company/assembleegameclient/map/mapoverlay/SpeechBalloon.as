@@ -21,8 +21,8 @@ import flash.text.TextField;
 import flash.text.TextFieldAutoSize;
 import flash.text.TextFormat;
 
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.ui.model.HUDModel;
+import rotmg.core.StaticInjectorContext;
+import rotmg.ui.model.HUDModel;
 
 public class SpeechBalloon extends Sprite implements IMapOverlayElement {
 

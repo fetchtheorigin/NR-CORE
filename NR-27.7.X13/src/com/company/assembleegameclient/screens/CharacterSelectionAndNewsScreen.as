@@ -11,18 +11,18 @@ import flash.filters.DropShadowFilter;
 import flash.geom.Rectangle;
 import flash.text.TextFieldAutoSize;
 
-import kabam.rotmg.core.model.PlayerModel;
-import kabam.rotmg.game.view.CreditDisplay;
-import kabam.rotmg.news.view.NewsView;
-import kabam.rotmg.packages.view.PackageButton;
-import kabam.rotmg.promotions.view.BeginnersPackageButton;
-import kabam.rotmg.text.model.TextKey;
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
-import kabam.rotmg.ui.view.ButtonFactory;
-import kabam.rotmg.ui.view.components.MenuOptionsBar;
-import kabam.rotmg.ui.view.components.ScreenBase;
+import rotmg.core.model.PlayerModel;
+import rotmg.game.view.CreditDisplay;
+import rotmg.news.view.NewsView;
+import rotmg.packages.view.PackageButton;
+import rotmg.promotions.view.BeginnersPackageButton;
+import rotmg.text.model.TextKey;
+import rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.ui.view.ButtonFactory;
+import rotmg.ui.view.components.MenuOptionsBar;
+import rotmg.ui.view.components.ScreenBase;
 
 import org.osflash.signals.Signal;
 

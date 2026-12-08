@@ -6,7 +6,7 @@ import com.company.util.AssetLibrary;
 import flash.display.BitmapData;
 import flash.geom.Vector3D;
 
-import kabam.rotmg.stage3D.GraphicsFillExtra;
+import rotmg.stage3D.GraphicsFillExtra;
 
 public class ConnectedWall extends ConnectedObject {
 

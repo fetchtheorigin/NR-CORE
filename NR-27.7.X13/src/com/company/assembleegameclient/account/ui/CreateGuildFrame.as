@@ -6,9 +6,9 @@ import com.company.assembleegameclient.parameters.Parameters;
 
 import flash.events.MouseEvent;
 
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.game.model.GameModel;
-import kabam.rotmg.text.model.TextKey;
+import rotmg.core.StaticInjectorContext;
+import rotmg.game.model.GameModel;
+import rotmg.text.model.TextKey;
 
 import org.osflash.signals.Signal;
 

@@ -6,8 +6,8 @@ import flash.media.SoundChannel;
 import flash.media.SoundTransform;
 import flash.net.URLRequest;
 
-import kabam.rotmg.application.api.ApplicationSetup;
-import kabam.rotmg.core.StaticInjectorContext;
+import rotmg.application.api.ApplicationSetup;
+import rotmg.core.StaticInjectorContext;
 
 public class Song {
 

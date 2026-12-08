@@ -4,8 +4,8 @@ import com.company.assembleegameclient.ui.components.TimerDisplay;
 import flash.display.Sprite;
 import flash.filters.DropShadowFilter;
 
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.StringBuilder;
+import rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.stringBuilder.StringBuilder;
 
 import org.osflash.signals.Signal;
 

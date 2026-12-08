@@ -1,5 +1,5 @@
 ﻿package com.company.assembleegameclient.ui {
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
 import com.company.util.GraphicsUtil;
 
 import flash.display.CapsStyle;
@@ -15,8 +15,8 @@ import flash.events.MouseEvent;
 import flash.text.TextFieldAutoSize;
 import flash.utils.getTimer;
 
-import kabam.rotmg.text.view.StaticTextDisplay;
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.StaticTextDisplay;
+import rotmg.text.view.TextFieldDisplayConcrete;
 
 public class TradeButton extends BackgroundFilledText {
 

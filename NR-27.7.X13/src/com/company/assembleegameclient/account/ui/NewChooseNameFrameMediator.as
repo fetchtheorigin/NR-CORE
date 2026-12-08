@@ -1,12 +1,12 @@
 ﻿package com.company.assembleegameclient.account.ui {
 import com.company.util.MoreObjectUtil;
 
-import kabam.rotmg.account.core.Account;
-import kabam.rotmg.appengine.api.AppEngineClient;
-import kabam.rotmg.core.model.PlayerModel;
-import kabam.rotmg.dialogs.control.CloseDialogsSignal;
-import kabam.rotmg.dialogs.control.OpenDialogSignal;
-import kabam.rotmg.ui.signals.NameChangedSignal;
+import rotmg.account.core.Account;
+import rotmg.appengine.api.AppEngineClient;
+import rotmg.core.model.PlayerModel;
+import rotmg.dialogs.control.CloseDialogsSignal;
+import rotmg.dialogs.control.OpenDialogSignal;
+import rotmg.ui.signals.NameChangedSignal;
 
 import robotlegs.bender.bundles.mvcs.Mediator;
 

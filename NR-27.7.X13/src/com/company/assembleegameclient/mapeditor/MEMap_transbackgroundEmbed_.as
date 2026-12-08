@@ -1,5 +1,5 @@
 package com.company.assembleegameclient.mapeditor {
-import kabam.rotmg.assets.RemoteAssets;
+import rotmg.assets.RemoteAssets;
 import mx.core.*;
 
 // Loaded at startup from the server's resources/client/sprites/MEMap_transbackgroundEmbed_.png (see RemoteAssets); was an [Embed].

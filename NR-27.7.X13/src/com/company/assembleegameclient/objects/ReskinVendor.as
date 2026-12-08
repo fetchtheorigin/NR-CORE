@@ -2,7 +2,7 @@
 import com.company.assembleegameclient.game.GameSprite;
 import com.company.assembleegameclient.ui.panels.Panel;
 
-import kabam.rotmg.characters.reskin.view.ReskinPanel;
+import rotmg.characters.reskin.view.ReskinPanel;
 
 public class ReskinVendor extends GameObject implements IInteractiveObject {
 

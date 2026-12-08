@@ -7,10 +7,10 @@ import com.company.assembleegameclient.ui.panels.Panel;
 import flash.display.BitmapData;
 import flash.display.IGraphicsData;
 
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.text.view.BitmapTextFactory;
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
-import kabam.rotmg.text.view.stringBuilder.StringBuilder;
+import rotmg.core.StaticInjectorContext;
+import rotmg.text.view.BitmapTextFactory;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.text.view.stringBuilder.StringBuilder;
 
 public class ArenaPortal extends Portal implements IInteractiveObject {
 

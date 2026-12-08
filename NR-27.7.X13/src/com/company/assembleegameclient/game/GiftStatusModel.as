@@ -1,5 +1,5 @@
 ﻿package com.company.assembleegameclient.game {
-import kabam.rotmg.game.signals.UpdateGiftStatusDisplaySignal;
+import rotmg.game.signals.UpdateGiftStatusDisplaySignal;
 
 public class GiftStatusModel {
 

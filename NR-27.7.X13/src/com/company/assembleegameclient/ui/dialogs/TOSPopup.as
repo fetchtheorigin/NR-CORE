@@ -18,17 +18,17 @@ import flash.events.MouseEvent;
 import flash.filters.DropShadowFilter;
 import flash.text.TextFieldAutoSize;
 
-import kabam.rotmg.account.core.Account;
-import kabam.rotmg.appengine.api.AppEngineClient;
-import kabam.rotmg.application.api.ApplicationSetup;
-import kabam.rotmg.build.api.BuildData;
-import kabam.rotmg.build.api.BuildEnvironment;
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.dialogs.control.CloseDialogsSignal;
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
-import kabam.rotmg.ui.view.SignalWaiter;
+import rotmg.account.core.Account;
+import rotmg.appengine.api.AppEngineClient;
+import rotmg.application.api.ApplicationSetup;
+import rotmg.build.api.BuildData;
+import rotmg.build.api.BuildEnvironment;
+import rotmg.core.StaticInjectorContext;
+import rotmg.dialogs.control.CloseDialogsSignal;
+import rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.ui.view.SignalWaiter;
 
 public class TOSPopup extends Sprite {
 
@@ -127,7 +127,7 @@ public class TOSPopup extends Sprite {
         this.textText3_.setMultiLine(true).setWordWrap(true).setAutoSize(TextFieldAutoSize.CENTER);
         var _local1:ApplicationSetup = StaticInjectorContext.getInjector().getInstance(ApplicationSetup);
         var _local2:String = (_local1.getAppEngineUrl(true) + Parameters.USER_GENERATED_CONTENT_TERMS);
-        var _local3:String = (((((((("I agree to Kabam's <font color=\"#7777EE\"><a href=\"" + Parameters.TERMS_OF_USE_URL) + '">terms of service</a></font>, ') + '<font color="#7777EE"><a href="') + Parameters.PRIVACY_POLICY_URL) + '">privacy policy</a></font>, and ') + '<font color="#7777EE"><a href="') + _local2) + '">user generated content terms</a></font>.');
+        var _local3:String = (((((((("I agree to the <font color=\"#7777EE\"><a href=\"" + Parameters.TERMS_OF_USE_URL) + '">terms of service</a></font>, ') + '<font color="#7777EE"><a href="') + Parameters.PRIVACY_POLICY_URL) + '">privacy policy</a></font>, and ') + '<font color="#7777EE"><a href="') + _local2) + '">user generated content terms</a></font>.');
         var _local4:StaticStringBuilder = new StaticStringBuilder(_local3);
         this.textText3_.setStringBuilder(_local4);
         this.textText3_.setHTML(true);

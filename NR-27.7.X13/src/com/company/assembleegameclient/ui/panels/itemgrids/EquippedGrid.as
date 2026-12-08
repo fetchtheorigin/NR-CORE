@@ -5,7 +5,7 @@ import com.company.assembleegameclient.ui.panels.itemgrids.itemtiles.EquipmentTi
 import com.company.util.ArrayIterator;
 import com.company.util.IIterator;
 
-import kabam.lib.util.VectorAS3Util;
+import rotmg.lib.util.VectorAS3Util;
 
 public class EquippedGrid extends ItemGrid {
 

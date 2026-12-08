@@ -7,10 +7,10 @@ import com.company.assembleegameclient.ui.panels.GuildRegisterPanel;
 
 import flash.events.Event;
 
-import kabam.rotmg.dialogs.control.CloseDialogsSignal;
-import kabam.rotmg.dialogs.control.OpenDialogSignal;
-import kabam.rotmg.text.model.TextKey;
-import kabam.rotmg.ui.model.HUDModel;
+import rotmg.dialogs.control.CloseDialogsSignal;
+import rotmg.dialogs.control.OpenDialogSignal;
+import rotmg.text.model.TextKey;
+import rotmg.ui.model.HUDModel;
 
 import robotlegs.bender.bundles.mvcs.Mediator;
 

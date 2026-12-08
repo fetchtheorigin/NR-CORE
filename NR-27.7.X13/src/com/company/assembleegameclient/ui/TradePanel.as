@@ -5,7 +5,7 @@ import flash.display.Sprite;
 import flash.events.Event;
 import flash.events.MouseEvent;
 
-import kabam.rotmg.messaging.impl.incoming.TradeStart;
+import rotmg.messaging.impl.incoming.TradeStart;
 
 public class TradePanel extends Sprite {
 

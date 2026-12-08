@@ -1,5 +1,5 @@
 ﻿package com.company.assembleegameclient.game {
-import kabam.rotmg.messaging.impl.data.MoveRecord;
+import rotmg.messaging.impl.data.MoveRecord;
 
 public class MoveRecords {
 

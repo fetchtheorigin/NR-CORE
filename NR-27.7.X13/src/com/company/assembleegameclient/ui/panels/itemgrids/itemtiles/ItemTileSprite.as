@@ -7,9 +7,9 @@ import flash.display.Sprite;
 import flash.filters.ColorMatrixFilter;
 import flash.geom.Matrix;
 
-import kabam.rotmg.constants.ItemConstants;
-import kabam.rotmg.text.view.BitmapTextFactory;
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.constants.ItemConstants;
+import rotmg.text.view.BitmapTextFactory;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
 
 public class ItemTileSprite extends Sprite {
 

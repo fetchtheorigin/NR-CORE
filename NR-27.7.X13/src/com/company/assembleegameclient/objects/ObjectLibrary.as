@@ -10,9 +10,9 @@ import flash.display.BitmapData;
 import flash.utils.Dictionary;
 import flash.utils.getDefinitionByName;
 
-import kabam.rotmg.constants.GeneralConstants;
-import kabam.rotmg.constants.ItemConstants;
-import kabam.rotmg.messaging.impl.data.StatData;
+import rotmg.constants.GeneralConstants;
+import rotmg.constants.ItemConstants;
+import rotmg.messaging.impl.data.StatData;
 
 public class ObjectLibrary {
 

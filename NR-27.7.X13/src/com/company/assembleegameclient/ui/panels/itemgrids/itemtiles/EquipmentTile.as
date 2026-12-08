@@ -9,7 +9,7 @@ import flash.display.Bitmap;
 import flash.display.BitmapData;
 import flash.filters.ColorMatrixFilter;
 
-import kabam.rotmg.constants.ItemConstants;
+import rotmg.constants.ItemConstants;
 
 public class EquipmentTile extends InteractiveItemTile {
 

@@ -2,7 +2,7 @@
 import com.company.assembleegameclient.game.GameSprite;
 import com.company.assembleegameclient.ui.panels.Panel;
 
-import kabam.rotmg.game.view.MysteryBoxPanel;
+import rotmg.game.view.MysteryBoxPanel;
 
 public class MysteryBoxGround extends GameObject implements IInteractiveObject {
 

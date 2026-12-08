@@ -1,5 +1,5 @@
 package com.company.assembleegameclient.screens {
-import kabam.rotmg.assets.RemoteAssets;
+import rotmg.assets.RemoteAssets;
 import mx.core.*;
 
 // Loaded at startup from the server's resources/client/sprites/CharacterBox_SaleTag.png (see RemoteAssets); was an [Embed].

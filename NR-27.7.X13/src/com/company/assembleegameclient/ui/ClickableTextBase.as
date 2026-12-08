@@ -1,12 +1,12 @@
 ﻿package com.company.assembleegameclient.ui {
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
 import com.company.assembleegameclient.sound.SoundEffectLibrary;
 
 import flash.display.Sprite;
 import flash.events.MouseEvent;
 import flash.filters.DropShadowFilter;
 
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.TextFieldDisplayConcrete;
 
 public class ClickableTextBase extends Sprite {
 

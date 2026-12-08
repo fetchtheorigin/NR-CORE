@@ -8,7 +8,7 @@ import flash.display.Shape;
 import flash.display.Sprite;
 import flash.events.MouseEvent;
 
-import kabam.rotmg.account.core.view.AccountInfoView;
+import rotmg.account.core.view.AccountInfoView;
 
 import org.osflash.signals.Signal;
 

@@ -1,5 +1,5 @@
 ﻿package com.company.assembleegameclient.ui {
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
 
 import org.osflash.signals.Signal;
 

@@ -2,8 +2,8 @@
 import com.company.assembleegameclient.game.AGameSprite;
 import com.company.assembleegameclient.game.events.NameResultEvent;
 
-import kabam.rotmg.dialogs.control.CloseDialogsSignal;
-import kabam.rotmg.ui.signals.NameChangedSignal;
+import rotmg.dialogs.control.CloseDialogsSignal;
+import rotmg.ui.signals.NameChangedSignal;
 
 import robotlegs.bender.bundles.mvcs.Mediator;
 

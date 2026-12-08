@@ -4,7 +4,7 @@ import com.company.assembleegameclient.ui.components.TimerDisplay;
 import flash.display.Sprite;
 import flash.filters.DropShadowFilter;
 
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.TextFieldDisplayConcrete;
 
 public class ExperienceBoostTimerPopup extends Sprite {
 

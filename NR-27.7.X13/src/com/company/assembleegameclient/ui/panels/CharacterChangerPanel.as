@@ -6,7 +6,7 @@ import flash.events.Event;
 import flash.events.KeyboardEvent;
 import flash.events.MouseEvent;
 
-import kabam.rotmg.text.model.TextKey;
+import rotmg.text.model.TextKey;
 
 public class CharacterChangerPanel extends ButtonPanel {
 

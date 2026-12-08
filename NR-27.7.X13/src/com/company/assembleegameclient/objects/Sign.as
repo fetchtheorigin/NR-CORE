@@ -8,9 +8,9 @@ import flash.text.TextFieldAutoSize;
 import flash.text.TextFormat;
 import flash.text.TextFormatAlign;
 
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.language.model.StringMap;
-import kabam.rotmg.text.model.FontModel;
+import rotmg.core.StaticInjectorContext;
+import rotmg.language.model.StringMap;
+import rotmg.text.model.FontModel;
 
 public class Sign extends GameObject {
 

@@ -10,8 +10,8 @@ import flash.display.Sprite;
 import flash.filters.DropShadowFilter;
 import flash.geom.ColorTransform;
 
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.TemplateBuilder;
+import rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.stringBuilder.TemplateBuilder;
 
 import org.osflash.signals.Signal;
 

@@ -8,11 +8,11 @@ import com.company.util.AssetLibrary;
 import flash.events.Event;
 import flash.events.MouseEvent;
 
-import kabam.rotmg.chat.control.ShowChatInputSignal;
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.friends.controller.FriendActionSignal;
-import kabam.rotmg.friends.model.FriendConstant;
-import kabam.rotmg.friends.model.FriendRequestVO;
+import rotmg.chat.control.ShowChatInputSignal;
+import rotmg.core.StaticInjectorContext;
+import rotmg.friends.controller.FriendActionSignal;
+import rotmg.friends.model.FriendConstant;
+import rotmg.friends.model.FriendRequestVO;
 
 public class PlayerMenu extends Menu {
 

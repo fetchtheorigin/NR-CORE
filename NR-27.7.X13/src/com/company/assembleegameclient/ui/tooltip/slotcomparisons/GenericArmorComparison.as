@@ -1,5 +1,5 @@
 ﻿package com.company.assembleegameclient.ui.tooltip.slotcomparisons {
-import kabam.rotmg.text.view.stringBuilder.AppendingLineBuilder;
+import rotmg.text.view.stringBuilder.AppendingLineBuilder;
 
 public class GenericArmorComparison extends SlotComparison {
 

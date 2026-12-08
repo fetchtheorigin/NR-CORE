@@ -4,7 +4,7 @@ import com.company.assembleegameclient.util.RandomUtil;
 
 import flash.geom.Point;
 
-import kabam.rotmg.messaging.impl.data.WorldPosData;
+import rotmg.messaging.impl.data.WorldPosData;
 
 public class LineEffect extends ParticleEffect {
 

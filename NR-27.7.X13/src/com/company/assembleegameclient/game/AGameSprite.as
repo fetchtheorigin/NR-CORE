@@ -6,10 +6,10 @@ import com.company.assembleegameclient.tutorial.Tutorial;
 
 import flash.display.Sprite;
 
-import kabam.rotmg.core.model.PlayerModel;
-import kabam.rotmg.messaging.impl.GameServerConnection;
-import kabam.rotmg.messaging.impl.incoming.MapInfo;
-import kabam.rotmg.ui.view.HUDView;
+import rotmg.core.model.PlayerModel;
+import rotmg.messaging.impl.GameServerConnection;
+import rotmg.messaging.impl.incoming.MapInfo;
+import rotmg.ui.view.HUDView;
 
 import org.osflash.signals.Signal;
 

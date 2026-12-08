@@ -5,7 +5,7 @@ import com.company.assembleegameclient.ui.tooltip.ToolTip;
 
 import flash.display.BitmapData;
 
-import kabam.rotmg.game.view.SellableObjectPanel;
+import rotmg.game.view.SellableObjectPanel;
 
 public class SellableObject extends GameObject implements IInteractiveObject {
 

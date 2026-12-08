@@ -7,12 +7,12 @@ import com.company.assembleegameclient.util.AnimatedChar;
 import com.company.assembleegameclient.util.AnimatedChars;
 import com.company.assembleegameclient.util.MaskedImage;
 
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.game.signals.TextPanelMessageUpdateSignal;
-import kabam.rotmg.pets.data.PetVO;
-import kabam.rotmg.pets.data.PetsModel;
-import kabam.rotmg.pets.view.petPanel.PetPanel;
-import kabam.rotmg.text.model.TextKey;
+import rotmg.core.StaticInjectorContext;
+import rotmg.game.signals.TextPanelMessageUpdateSignal;
+import rotmg.pets.data.PetVO;
+import rotmg.pets.data.PetsModel;
+import rotmg.pets.view.petPanel.PetPanel;
+import rotmg.text.model.TextKey;
 
 public class Pet extends GameObject implements IInteractiveObject {
 

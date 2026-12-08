@@ -12,7 +12,7 @@ import flash.events.Event;
 import flash.filters.BlurFilter;
 import flash.utils.getTimer;
 
-import kabam.rotmg.assets.EmbeddedData;
+import rotmg.assets.EmbeddedData;
 
 public class Tutorial extends Sprite {
 

@@ -24,9 +24,6 @@ public class HTMLUtil {
             _local2 = _local1.split("?");
             if (_local2.length > 0) {
                 _local3 = _local2[0];
-                if (_local3.indexOf("www.kabam") != -1) {
-                    _local3 = "http://www.realmofthemadgod.com";
-                }
                 ExternalInterface.call("window.location.assign", _local3);
             }
         }

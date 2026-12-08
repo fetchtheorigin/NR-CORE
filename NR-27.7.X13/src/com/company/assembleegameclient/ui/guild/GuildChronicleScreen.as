@@ -12,8 +12,8 @@ import flash.events.KeyboardEvent;
 import flash.events.MouseEvent;
 import flash.text.TextFieldAutoSize;
 
-import kabam.rotmg.text.model.TextKey;
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.model.TextKey;
+import rotmg.text.view.TextFieldDisplayConcrete;
 
 public class GuildChronicleScreen extends Sprite {
 

@@ -8,7 +8,7 @@ import flash.filters.BitmapFilterQuality;
 import flash.filters.GlowFilter;
 import flash.geom.Matrix;
 
-import kabam.rotmg.text.model.TextKey;
+import rotmg.text.model.TextKey;
 
 public class ConditionEffect {
 

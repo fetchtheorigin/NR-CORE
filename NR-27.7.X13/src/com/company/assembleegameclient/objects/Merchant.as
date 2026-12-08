@@ -13,11 +13,11 @@ import flash.display.BitmapData;
 import flash.geom.ColorTransform;
 import flash.geom.Matrix;
 
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.game.model.AddSpeechBalloonVO;
-import kabam.rotmg.game.signals.AddSpeechBalloonSignal;
-import kabam.rotmg.language.model.StringMap;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.core.StaticInjectorContext;
+import rotmg.game.model.AddSpeechBalloonVO;
+import rotmg.game.signals.AddSpeechBalloonSignal;
+import rotmg.language.model.StringMap;
+import rotmg.text.view.stringBuilder.LineBuilder;
 
 public class Merchant extends SellableObject implements IInteractiveObject {
 

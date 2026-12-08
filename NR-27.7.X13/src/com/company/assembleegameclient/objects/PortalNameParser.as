@@ -1,6 +1,6 @@
 ﻿package com.company.assembleegameclient.objects {
-import kabam.rotmg.text.view.stringBuilder.PatternBuilder;
-import kabam.rotmg.text.view.stringBuilder.StringBuilder;
+import rotmg.text.view.stringBuilder.PatternBuilder;
+import rotmg.text.view.stringBuilder.StringBuilder;
 
 public class PortalNameParser {
 

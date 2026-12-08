@@ -15,7 +15,7 @@ import flash.events.MouseEvent;
 import flash.filters.DropShadowFilter;
 import flash.geom.Rectangle;
 
-import kabam.rotmg.ui.view.UnFocusAble;
+import rotmg.ui.view.UnFocusAble;
 
 public class Menu extends Sprite implements UnFocusAble {
 

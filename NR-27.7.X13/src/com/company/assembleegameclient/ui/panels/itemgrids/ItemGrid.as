@@ -12,8 +12,8 @@ import com.company.assembleegameclient.ui.tooltip.ToolTip;
 
 import flash.events.MouseEvent;
 
-import kabam.rotmg.constants.ItemConstants;
-import kabam.rotmg.text.model.TextKey;
+import rotmg.constants.ItemConstants;
+import rotmg.text.model.TextKey;
 
 import org.osflash.signals.Signal;
 

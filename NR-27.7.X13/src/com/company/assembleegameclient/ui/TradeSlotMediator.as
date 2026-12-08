@@ -1,5 +1,5 @@
 ﻿package com.company.assembleegameclient.ui {
-import kabam.rotmg.text.view.BitmapTextFactory;
+import rotmg.text.view.BitmapTextFactory;
 
 import robotlegs.bender.bundles.mvcs.Mediator;
 

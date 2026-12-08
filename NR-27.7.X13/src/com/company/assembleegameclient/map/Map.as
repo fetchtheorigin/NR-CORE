@@ -23,16 +23,16 @@ import flash.geom.Point;
 import flash.geom.Rectangle;
 import flash.utils.Dictionary;
 
-import kabam.rotmg.assets.EmbeddedAssets;
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.game.logging.RollingMeanLoopMonitor;
-import kabam.rotmg.game.model.GameModel;
-import kabam.rotmg.stage3D.GraphicsFillExtra;
-import kabam.rotmg.stage3D.Object3D.Object3DStage3D;
-import kabam.rotmg.stage3D.Render3D;
-import kabam.rotmg.stage3D.Renderer;
-import kabam.rotmg.stage3D.graphic3D.Program3DFactory;
-import kabam.rotmg.stage3D.graphic3D.TextureFactory;
+import rotmg.assets.EmbeddedAssets;
+import rotmg.core.StaticInjectorContext;
+import rotmg.game.logging.RollingMeanLoopMonitor;
+import rotmg.game.model.GameModel;
+import rotmg.stage3D.GraphicsFillExtra;
+import rotmg.stage3D.Object3D.Object3DStage3D;
+import rotmg.stage3D.Render3D;
+import rotmg.stage3D.Renderer;
+import rotmg.stage3D.graphic3D.Program3DFactory;
+import rotmg.stage3D.graphic3D.TextureFactory;
 
 public class Map extends AbstractMap {
 

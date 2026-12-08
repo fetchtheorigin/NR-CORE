@@ -3,7 +3,7 @@ import com.company.assembleegameclient.objects.GameObject;
 
 import flash.geom.Point;
 
-import kabam.rotmg.messaging.impl.data.WorldPosData;
+import rotmg.messaging.impl.data.WorldPosData;
 
 public class FlowEffect extends ParticleEffect {
 

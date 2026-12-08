@@ -13,8 +13,8 @@ import com.company.util.AssetLibrary;
 import flash.utils.ByteArray;
 import flash.utils.getQualifiedClassName;
 
-import kabam.rotmg.assets.EmbeddedAssets;
-import kabam.rotmg.assets.EmbeddedData;
+import rotmg.assets.EmbeddedAssets;
+import rotmg.assets.EmbeddedData;
 
 public class AssetLoader {
 

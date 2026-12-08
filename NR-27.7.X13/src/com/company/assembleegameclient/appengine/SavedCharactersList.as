@@ -5,11 +5,11 @@ import com.company.assembleegameclient.ui.dialogs.TOSPopup;
 
 import flash.events.Event;
 
-import kabam.rotmg.account.core.Account;
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.dialogs.control.OpenDialogSignal;
-import kabam.rotmg.promotions.model.BeginnersPackageModel;
-import kabam.rotmg.servers.api.LatLong;
+import rotmg.account.core.Account;
+import rotmg.core.StaticInjectorContext;
+import rotmg.dialogs.control.OpenDialogSignal;
+import rotmg.promotions.model.BeginnersPackageModel;
+import rotmg.servers.api.LatLong;
 
 import org.swiftsuspenders.Injector;
 

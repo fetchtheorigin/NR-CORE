@@ -5,7 +5,7 @@ import flash.display.Graphics;
 import flash.display.Shape;
 import flash.display.Sprite;
 
-import kabam.rotmg.core.model.PlayerModel;
+import rotmg.core.model.PlayerModel;
 
 public class CharacterList extends Sprite {
 

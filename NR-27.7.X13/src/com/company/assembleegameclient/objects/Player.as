@@ -34,22 +34,22 @@ import flash.geom.Vector3D;
 import flash.utils.Dictionary;
 import flash.utils.getTimer;
 
-import kabam.rotmg.assets.services.CharacterFactory;
-import kabam.rotmg.chat.model.ChatMessage;
-import kabam.rotmg.constants.ActivationType;
-import kabam.rotmg.constants.GeneralConstants;
-import kabam.rotmg.constants.UseType;
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.game.model.PotionInventoryModel;
-import kabam.rotmg.game.signals.AddTextLineSignal;
-import kabam.rotmg.game.view.components.QueuedStatusText;
-import kabam.rotmg.stage3D.GraphicsFillExtra;
-import kabam.rotmg.text.model.TextKey;
-import kabam.rotmg.text.view.BitmapTextFactory;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
-import kabam.rotmg.text.view.stringBuilder.StringBuilder;
-import kabam.rotmg.ui.model.TabStripModel;
+import rotmg.assets.services.CharacterFactory;
+import rotmg.chat.model.ChatMessage;
+import rotmg.constants.ActivationType;
+import rotmg.constants.GeneralConstants;
+import rotmg.constants.UseType;
+import rotmg.core.StaticInjectorContext;
+import rotmg.game.model.PotionInventoryModel;
+import rotmg.game.signals.AddTextLineSignal;
+import rotmg.game.view.components.QueuedStatusText;
+import rotmg.stage3D.GraphicsFillExtra;
+import rotmg.text.model.TextKey;
+import rotmg.text.view.BitmapTextFactory;
+import rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.text.view.stringBuilder.StringBuilder;
+import rotmg.ui.model.TabStripModel;
 
 import org.swiftsuspenders.Injector;
 

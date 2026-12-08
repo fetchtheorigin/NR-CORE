@@ -1,0 +1,8 @@
+﻿package rotmg.editor.signals {
+import org.osflash.signals.Signal;
+
+public class SetupEditorSignal extends Signal {
+
+
+}
+}

@@ -18,9 +18,9 @@ import flash.events.MouseEvent;
 import flash.filters.DropShadowFilter;
 import flash.text.TextFieldAutoSize;
 
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
-import kabam.rotmg.ui.view.SignalWaiter;
+import rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.ui.view.SignalWaiter;
 
 import org.osflash.signals.Signal;
 import org.osflash.signals.natives.NativeMappedSignal;

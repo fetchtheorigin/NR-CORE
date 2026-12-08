@@ -1,5 +1,5 @@
 ﻿package com.company.assembleegameclient.ui.dialogs {
-import kabam.rotmg.dialogs.control.CloseDialogsSignal;
+import rotmg.dialogs.control.CloseDialogsSignal;
 
 import org.osflash.signals.Signal;
 

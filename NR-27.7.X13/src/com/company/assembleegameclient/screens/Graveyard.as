@@ -3,7 +3,7 @@ import com.company.assembleegameclient.appengine.SavedNewsItem;
 
 import flash.display.Sprite;
 
-import kabam.rotmg.core.model.PlayerModel;
+import rotmg.core.model.PlayerModel;
 
 public class Graveyard extends Sprite {
 

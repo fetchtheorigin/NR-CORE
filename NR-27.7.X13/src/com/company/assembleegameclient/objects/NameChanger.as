@@ -2,7 +2,7 @@
 import com.company.assembleegameclient.game.GameSprite;
 import com.company.assembleegameclient.ui.panels.Panel;
 
-import kabam.rotmg.game.view.NameChangerPanel;
+import rotmg.game.view.NameChangerPanel;
 
 public class NameChanger extends GameObject implements IInteractiveObject {
 

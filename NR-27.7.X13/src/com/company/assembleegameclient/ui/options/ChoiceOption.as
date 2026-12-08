@@ -3,7 +3,7 @@ import com.company.assembleegameclient.parameters.Parameters;
 
 import flash.events.Event;
 
-import kabam.rotmg.text.view.stringBuilder.StringBuilder;
+import rotmg.text.view.stringBuilder.StringBuilder;
 
 public class ChoiceOption extends BaseOption {
 

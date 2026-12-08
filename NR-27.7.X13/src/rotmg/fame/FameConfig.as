@@ -1,0 +1,34 @@
+﻿package rotmg.fame {
+import rotmg.fame.control.ShowFameViewCommand;
+import rotmg.fame.control.ShowFameViewSignal;
+import rotmg.fame.model.FameModel;
+import rotmg.fame.service.RequestCharacterFameTask;
+import rotmg.fame.view.FameMediator;
+import rotmg.fame.view.FameView;
+
+import org.swiftsuspenders.Injector;
+
+import robotlegs.bender.extensions.mediatorMap.api.IMediatorMap;
+import robotlegs.bender.extensions.signalCommandMap.api.ISignalCommandMap;
+import robotlegs.bender.framework.api.IConfig;
+
+public class FameConfig implements IConfig {
+
+    [Inject]
+    public var injector:Injector;
+    [Inject]
+    public var mediatorMap:IMediatorMap;
+    [Inject]
+    public var commandMap:ISignalCommandMap;
+
+
+    public function configure():void {
+        this.injector.map(FameModel).asSingleton();
+        this.injector.map(RequestCharacterFameTask);
+        this.commandMap.map(ShowFameViewSignal).toCommand(ShowFameViewCommand);
+        this.mediatorMap.map(FameView).toMediator(FameMediator);
+    }
+
+
+}
+}

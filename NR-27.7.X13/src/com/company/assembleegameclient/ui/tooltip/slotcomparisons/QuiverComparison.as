@@ -2,8 +2,8 @@
 import com.company.assembleegameclient.ui.tooltip.TooltipHelper;
 import com.company.assembleegameclient.util.ConditionEffect;
 
-import kabam.rotmg.text.model.TextKey;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.text.model.TextKey;
+import rotmg.text.view.stringBuilder.LineBuilder;
 
 public class QuiverComparison extends SlotComparison {
 

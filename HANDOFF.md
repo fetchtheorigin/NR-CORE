@@ -86,7 +86,7 @@ The same client runs in any modern browser through Ruffle 0.8 (from npm, `@ruffl
 
 **Client changes made for the browser** (all in `NR-27.7.X13\src`):
 
-- A `web` environment: `BuildEnvironment.WEB`, `BuildEnvironments.WEB = "web"`, a case in `ApplicationConfig`, and the new `kabam\rotmg\application\impl\WebSetup.as`. It sends account requests to whatever origin served the SWF.
+- A `web` environment: `BuildEnvironment.WEB`, `BuildEnvironments.WEB = "web"`, a case in `ApplicationConfig`, and the new `rotmg\application\impl\WebSetup.as`. It sends account requests to whatever origin served the SWF.
 - `appengine\impl\AppEngineRetryLoader.as` now inflates a copy of each reply. Ruffle empties a `ByteArray` whose `inflate()` fails, and that broke uncompressed replies.
 - `util\redrawers\GlowRedrawer.as` restores sprite transparency with `copyChannel` instead of `draw(..., BlendMode.ALPHA)`, which Ruffle doesn't support (sprites had black boxes). The desktop AIR client gives the same result either way.
 - `TextureRedrawer.clearCache()` and `CachingColorTransformer.clear()` drop their caches without calling `dispose()`. They run on every map change, and map squares and objects can still be drawing those bitmaps. Ruffle shrinks a disposed bitmap to 0×0, and its GPU renderer then crashes the whole player ("wgpu error … Dimension X is zero").
@@ -125,7 +125,7 @@ How it works:
 
 - At startup `server.exe` reads `xmls\client\` and `client\` into memory (`Resources.clientAssets` in `common\resources\Resources.cs`). It serves each file at `/assets/<path>` and a generated `/assets/manifest.json` that lists every file with a content hash (`server\RequestHandler.cs`).
 - The client requests `/assets/<path>?v=<hash>`. The server marks those responses cacheable forever, so a browser re-downloads a file only after its content changes. The manifest is always revalidated.
-- `WebMain` downloads everything, 8 at a time, behind a "Loading assets… N%" text, before it starts the game (`kabam\rotmg\assets\RemoteAssets.as`). The former `[Embed]` classes keep their names and read their data from `RemoteAssets`, so the rest of the client code is unchanged.
+- `WebMain` downloads everything, 8 at a time, behind a "Loading assets… N%" text, before it starts the game (`rotmg\assets\RemoteAssets.as`). The former `[Embed]` classes keep their names and read their data from `RemoteAssets`, so the rest of the client code is unchanged.
 - Code that runs before the download finishes must wait for it. `ClassesConfig` parses the players XML through `RemoteAssets.whenLoaded`. `EmbeddedData`'s file lists and `EmbeddedAssets.models_` are built on first use, because the context touches those classes before the download finishes.
 - Still embedded in the SWF: fonts, the vector `.swf` art, and the texture shader.
 - XML **additions** still work as before: `*.xml` files anywhere under `resources\xmls\` reach the client through `/app/getServerXmls`. A brand-new file in `xmls\client\` is not picked up by the client, because `EmbeddedData.as` lists those files by name.
@@ -149,7 +149,7 @@ When the switch was made, the server's copies of `EmbeddedData_EquipCXML.dat` an
 | `packages\` | ignored | NuGet restore |
 | `SDK\` | ignored | AIR SDK, installed by the AIR SDK Manager |
 | `tools\` | ignored | `nuget.exe`, reference assemblies, `logs\` |
-| `NR-27.7.X13\` | yes (source) | client; its own `.gitignore` leaves out `bin-debug\` (except `NRClient-app.xml`) and `bin-web\`. The root `.gitignore` re-includes `src\kabam\rotmg\build\` and `src\kabam\rotmg\packages\`, which its generic `build/` and `packages` rules had kept out of git (36 files; a fresh clone could not compile the client before). |
+| `NR-27.7.X13\` | yes (source) | client; its own `.gitignore` leaves out `bin-debug\` (except `NRClient-app.xml`) and `bin-web\`. The root `.gitignore` re-includes `src\rotmg\build\` and `src\rotmg\packages\`, which its generic `build/` and `packages` rules had kept out of git (36 files; a fresh clone could not compile the client before). |
 
 Upstream also ignores `wServer/logic/db/*.cs`, so a new behavior file placed in that folder won't be committed.
 

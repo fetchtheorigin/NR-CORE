@@ -9,8 +9,8 @@ import com.hurlant.util.Base64;
 
 import flash.utils.ByteArray;
 
-import kabam.lib.json.JsonParser;
-import kabam.rotmg.core.StaticInjectorContext;
+import rotmg.lib.json.JsonParser;
+import rotmg.core.StaticInjectorContext;
 
 public class MapDecoder {
 

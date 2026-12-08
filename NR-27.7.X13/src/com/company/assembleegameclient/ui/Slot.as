@@ -13,9 +13,9 @@ import flash.filters.ColorMatrixFilter;
 import flash.geom.Matrix;
 import flash.geom.Point;
 
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.text.view.BitmapTextFactory;
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.core.StaticInjectorContext;
+import rotmg.text.view.BitmapTextFactory;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
 
 public class Slot extends Sprite {
 

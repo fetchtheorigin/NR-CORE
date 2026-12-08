@@ -4,7 +4,7 @@ import com.company.assembleegameclient.parameters.Parameters;
 import flash.display.Sprite;
 import flash.events.MouseEvent;
 
-import kabam.rotmg.servers.api.Server;
+import rotmg.servers.api.Server;
 
 public class ServerBoxes extends Sprite {
 

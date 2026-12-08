@@ -4,7 +4,7 @@ import com.company.assembleegameclient.ui.tooltip.ToolTip;
 
 import flash.display.BitmapData;
 
-import kabam.rotmg.text.model.TextKey;
+import rotmg.text.model.TextKey;
 
 public class ClosedVaultChest extends SellableObject {
 

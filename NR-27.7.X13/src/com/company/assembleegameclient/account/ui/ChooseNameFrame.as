@@ -3,7 +3,7 @@ import com.company.assembleegameclient.game.AGameSprite;
 
 import flash.events.MouseEvent;
 
-import kabam.rotmg.text.model.TextKey;
+import rotmg.text.model.TextKey;
 
 import org.osflash.signals.Signal;
 

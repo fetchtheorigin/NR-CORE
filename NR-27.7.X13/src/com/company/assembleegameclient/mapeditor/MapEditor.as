@@ -8,8 +8,8 @@ import com.company.assembleegameclient.screens.TitleMenuOption;
 import flash.display.Sprite;
 import flash.events.Event;
 
-import kabam.rotmg.core.model.PlayerModel;
-import kabam.rotmg.servers.api.Server;
+import rotmg.core.model.PlayerModel;
+import rotmg.servers.api.Server;
 
 public class MapEditor extends Sprite {
 

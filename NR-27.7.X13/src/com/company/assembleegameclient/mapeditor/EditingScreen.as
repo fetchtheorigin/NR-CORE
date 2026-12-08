@@ -26,9 +26,9 @@ import flash.text.TextFieldAutoSize;
 import flash.utils.ByteArray;
 import flash.utils.Dictionary;
 
-import kabam.lib.json.JsonParser;
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.ui.view.components.ScreenBase;
+import rotmg.lib.json.JsonParser;
+import rotmg.core.StaticInjectorContext;
+import rotmg.ui.view.components.ScreenBase;
 
 import net.hires.debug.Stats;
 

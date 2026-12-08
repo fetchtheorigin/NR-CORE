@@ -8,9 +8,9 @@ import com.company.util.BitmapUtil;
 import flash.display.Bitmap;
 import flash.display.BitmapData;
 
-import kabam.rotmg.core.model.PlayerModel;
-import kabam.rotmg.text.model.TextKey;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.core.model.PlayerModel;
+import rotmg.text.model.TextKey;
+import rotmg.text.view.stringBuilder.LineBuilder;
 
 public class CreateNewCharacterRect extends CharacterRect {
 

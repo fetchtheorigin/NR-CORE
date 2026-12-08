@@ -1,0 +1,8 @@
+﻿package rotmg.maploading.signals {
+import org.osflash.signals.Signal;
+
+public class HideMapLoadingSignalNoFade extends Signal {
+
+
+}
+}

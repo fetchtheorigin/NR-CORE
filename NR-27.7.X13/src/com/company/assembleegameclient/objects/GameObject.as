@@ -42,17 +42,17 @@ import flash.utils.Dictionary;
 import flash.utils.getQualifiedClassName;
 import flash.utils.getTimer;
 
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.messaging.impl.data.WorldPosData;
-import kabam.rotmg.pets.data.PetVO;
-import kabam.rotmg.pets.data.PetsModel;
-import kabam.rotmg.stage3D.GraphicsFillExtra;
-import kabam.rotmg.stage3D.Object3D.Object3DStage3D;
-import kabam.rotmg.text.model.TextKey;
-import kabam.rotmg.text.view.BitmapTextFactory;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
-import kabam.rotmg.text.view.stringBuilder.StringBuilder;
+import rotmg.core.StaticInjectorContext;
+import rotmg.messaging.impl.data.WorldPosData;
+import rotmg.pets.data.PetVO;
+import rotmg.pets.data.PetsModel;
+import rotmg.stage3D.GraphicsFillExtra;
+import rotmg.stage3D.Object3D.Object3DStage3D;
+import rotmg.text.model.TextKey;
+import rotmg.text.view.BitmapTextFactory;
+import rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.text.view.stringBuilder.StringBuilder;
 
 public class GameObject extends BasicObject {
 

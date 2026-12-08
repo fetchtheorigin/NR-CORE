@@ -11,9 +11,9 @@ import com.company.util.CachingColorTransformer;
 import flash.display.BitmapData;
 import flash.geom.ColorTransform;
 
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.pets.data.PetVO;
-import kabam.rotmg.pets.data.PetsModel;
+import rotmg.core.StaticInjectorContext;
+import rotmg.pets.data.PetVO;
+import rotmg.pets.data.PetsModel;
 
 public class SavedCharacter {
 

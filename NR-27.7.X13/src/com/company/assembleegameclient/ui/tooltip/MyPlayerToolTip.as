@@ -11,16 +11,16 @@ import com.company.assembleegameclient.util.FameUtil;
 
 import flash.filters.DropShadowFilter;
 
-import kabam.rotmg.assets.services.CharacterFactory;
-import kabam.rotmg.classes.model.CharacterClass;
-import kabam.rotmg.classes.model.CharacterSkin;
-import kabam.rotmg.classes.model.ClassesModel;
-import kabam.rotmg.constants.GeneralConstants;
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.core.model.PlayerModel;
-import kabam.rotmg.text.model.TextKey;
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.assets.services.CharacterFactory;
+import rotmg.classes.model.CharacterClass;
+import rotmg.classes.model.CharacterSkin;
+import rotmg.classes.model.ClassesModel;
+import rotmg.constants.GeneralConstants;
+import rotmg.core.StaticInjectorContext;
+import rotmg.core.model.PlayerModel;
+import rotmg.text.model.TextKey;
+import rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.stringBuilder.LineBuilder;
 
 public class MyPlayerToolTip extends ToolTip {
 

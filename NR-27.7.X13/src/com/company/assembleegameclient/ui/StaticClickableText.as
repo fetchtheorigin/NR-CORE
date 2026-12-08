@@ -1,6 +1,6 @@
 ﻿package com.company.assembleegameclient.ui {
-import kabam.rotmg.text.view.StaticTextDisplay;
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.StaticTextDisplay;
+import rotmg.text.view.TextFieldDisplayConcrete;
 
 public class StaticClickableText extends ClickableTextBase {
 

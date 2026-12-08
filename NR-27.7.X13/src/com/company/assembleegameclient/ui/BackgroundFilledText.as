@@ -7,7 +7,7 @@ import flash.display.IGraphicsData;
 import flash.display.Sprite;
 import flash.text.TextFieldAutoSize;
 
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.TextFieldDisplayConcrete;
 
 public class BackgroundFilledText extends Sprite {
 

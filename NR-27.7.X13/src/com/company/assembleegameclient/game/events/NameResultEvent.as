@@ -1,7 +1,7 @@
 ﻿package com.company.assembleegameclient.game.events {
 import flash.events.Event;
 
-import kabam.rotmg.messaging.impl.incoming.NameResult;
+import rotmg.messaging.impl.incoming.NameResult;
 
 public class NameResultEvent extends Event {
 

@@ -1,0 +1,11 @@
+package rotmg.assets {
+import mx.core.*;
+
+// Loaded at startup from the server's resources/xmls/client/EmbeddedData_ForbiddenJungleCXML.dat (see RemoteAssets); was an [Embed].
+public class EmbeddedData_ForbiddenJungleCXML extends ByteArrayAsset {
+    public function EmbeddedData_ForbiddenJungleCXML() {
+        super();
+        RemoteAssets.copyBytes("xmls/client/EmbeddedData_ForbiddenJungleCXML.dat", this);
+    }
+}
+}

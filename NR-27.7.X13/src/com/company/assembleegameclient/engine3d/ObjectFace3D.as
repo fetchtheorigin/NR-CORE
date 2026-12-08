@@ -14,7 +14,7 @@ import flash.geom.ColorTransform;
 import flash.geom.Matrix;
 import flash.geom.Vector3D;
 
-import kabam.rotmg.stage3D.GraphicsFillExtra;
+import rotmg.stage3D.GraphicsFillExtra;
 
 public class ObjectFace3D {
 

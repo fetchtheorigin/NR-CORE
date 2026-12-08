@@ -1,7 +1,7 @@
 ﻿package com.company.assembleegameclient.ui.dialogs {
 import flash.events.Event;
 
-import kabam.rotmg.text.model.TextKey;
+import rotmg.text.model.TextKey;
 
 public class NotEnoughFameDialog extends Dialog {
 

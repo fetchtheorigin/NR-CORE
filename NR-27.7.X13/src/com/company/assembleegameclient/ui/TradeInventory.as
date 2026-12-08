@@ -7,11 +7,11 @@ import flash.events.Event;
 import flash.events.MouseEvent;
 import flash.filters.DropShadowFilter;
 
-import kabam.rotmg.constants.GeneralConstants;
-import kabam.rotmg.messaging.impl.data.TradeItem;
-import kabam.rotmg.text.model.TextKey;
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.constants.GeneralConstants;
+import rotmg.messaging.impl.data.TradeItem;
+import rotmg.text.model.TextKey;
+import rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.stringBuilder.LineBuilder;
 
 public class TradeInventory extends Sprite {
 

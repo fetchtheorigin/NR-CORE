@@ -9,8 +9,8 @@ import flash.filters.GlowFilter;
 import flash.geom.Matrix;
 import flash.geom.Point;
 
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.StringBuilder;
+import rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.stringBuilder.StringBuilder;
 
 public class CharacterStatusText extends Sprite implements IMapOverlayElement {
 

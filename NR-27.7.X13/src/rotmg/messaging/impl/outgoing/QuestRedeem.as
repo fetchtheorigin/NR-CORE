@@ -1,0 +1,22 @@
+﻿package rotmg.messaging.impl.outgoing {
+import flash.utils.IDataOutput;
+
+import rotmg.messaging.impl.data.SlotObjectData;
+import rotmg.messaging.impl.outgoing.OutgoingMessage;
+
+public class QuestRedeem extends OutgoingMessage {
+
+    public var slotObject:SlotObjectData;
+
+    public function QuestRedeem(_arg1:uint, _arg2:Function) {
+        this.slotObject = new SlotObjectData();
+        super(_arg1, _arg2);
+    }
+
+    override public function writeToOutput(_arg1:IDataOutput):void {
+        this.slotObject.writeToOutput(_arg1);
+    }
+
+
+}
+}

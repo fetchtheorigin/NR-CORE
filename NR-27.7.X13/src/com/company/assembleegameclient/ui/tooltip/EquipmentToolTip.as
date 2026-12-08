@@ -13,17 +13,17 @@ import flash.display.BitmapData;
 import flash.filters.DropShadowFilter;
 import flash.utils.Dictionary;
 
-import kabam.rotmg.constants.ActivationType;
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.messaging.impl.data.StatData;
-import kabam.rotmg.messaging.impl.incoming.KeyInfoResponse;
-import kabam.rotmg.text.model.TextKey;
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.AppendingLineBuilder;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
-import kabam.rotmg.text.view.stringBuilder.StringBuilder;
-import kabam.rotmg.ui.model.HUDModel;
+import rotmg.constants.ActivationType;
+import rotmg.core.StaticInjectorContext;
+import rotmg.messaging.impl.data.StatData;
+import rotmg.messaging.impl.incoming.KeyInfoResponse;
+import rotmg.text.model.TextKey;
+import rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.stringBuilder.AppendingLineBuilder;
+import rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.text.view.stringBuilder.StringBuilder;
+import rotmg.ui.model.HUDModel;
 
 public class EquipmentToolTip extends ToolTip {
 
@@ -939,8 +939,8 @@ public class EquipmentToolTip extends ToolTip {
 }
 }
 
-import kabam.rotmg.text.view.stringBuilder.AppendingLineBuilder;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.text.view.stringBuilder.AppendingLineBuilder;
+import rotmg.text.view.stringBuilder.LineBuilder;
 
 class Effect {
 

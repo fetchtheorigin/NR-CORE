@@ -11,9 +11,9 @@ import flash.display.Sprite;
 import flash.events.Event;
 import flash.events.MouseEvent;
 
-import kabam.rotmg.classes.model.CharacterClass;
-import kabam.rotmg.text.model.TextKey;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.classes.model.CharacterClass;
+import rotmg.text.model.TextKey;
+import rotmg.text.view.stringBuilder.LineBuilder;
 
 import org.osflash.signals.Signal;
 

@@ -2,7 +2,7 @@
 import com.company.assembleegameclient.objects.Player;
 import com.company.assembleegameclient.ui.panels.itemgrids.InventoryGrid;
 
-import kabam.rotmg.ui.signals.UpdateHUDSignal;
+import rotmg.ui.signals.UpdateHUDSignal;
 
 import robotlegs.bender.bundles.mvcs.Mediator;
 

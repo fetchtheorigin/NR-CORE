@@ -4,9 +4,9 @@ import com.company.assembleegameclient.editor.CommandMenu;
 import com.company.assembleegameclient.editor.CommandMenuItem;
 import com.company.util.KeyCodes;
 
-import kabam.rotmg.application.DynamicSettings;
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.core.model.PlayerModel;
+import rotmg.application.DynamicSettings;
+import rotmg.core.StaticInjectorContext;
+import rotmg.core.model.PlayerModel;
 
 public class MECommandMenu extends CommandMenu {
 

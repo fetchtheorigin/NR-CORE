@@ -4,9 +4,9 @@ import com.company.assembleegameclient.parameters.Parameters;
 import flash.events.KeyboardEvent;
 import flash.events.MouseEvent;
 
-import kabam.rotmg.chat.model.ChatMessage;
-import kabam.rotmg.core.StaticInjectorContext;
-import kabam.rotmg.game.signals.AddTextLineSignal;
+import rotmg.chat.model.ChatMessage;
+import rotmg.core.StaticInjectorContext;
+import rotmg.game.signals.AddTextLineSignal;
 
 public class IdleWatcher {
 

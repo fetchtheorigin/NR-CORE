@@ -5,20 +5,20 @@ import com.company.assembleegameclient.util.Currency;
 
 import flash.events.Event;
 
-import kabam.lib.net.api.MessageProvider;
-import kabam.lib.net.impl.SocketServer;
-import kabam.rotmg.account.core.Account;
-import kabam.rotmg.account.core.view.RegisterPromptDialog;
-import kabam.rotmg.arena.model.CurrentArenaRunModel;
-import kabam.rotmg.arena.service.GetBestArenaRunTask;
-import kabam.rotmg.dialogs.control.CloseDialogsSignal;
-import kabam.rotmg.dialogs.control.OpenDialogSignal;
-import kabam.rotmg.game.model.GameModel;
-import kabam.rotmg.game.signals.ExitGameSignal;
-import kabam.rotmg.messaging.impl.GameServerConnection;
-import kabam.rotmg.messaging.impl.outgoing.EnterArena;
-import kabam.rotmg.text.model.TextKey;
-import kabam.rotmg.ui.view.NotEnoughGoldDialog;
+import rotmg.lib.net.api.MessageProvider;
+import rotmg.lib.net.impl.SocketServer;
+import rotmg.account.core.Account;
+import rotmg.account.core.view.RegisterPromptDialog;
+import rotmg.arena.model.CurrentArenaRunModel;
+import rotmg.arena.service.GetBestArenaRunTask;
+import rotmg.dialogs.control.CloseDialogsSignal;
+import rotmg.dialogs.control.OpenDialogSignal;
+import rotmg.game.model.GameModel;
+import rotmg.game.signals.ExitGameSignal;
+import rotmg.messaging.impl.GameServerConnection;
+import rotmg.messaging.impl.outgoing.EnterArena;
+import rotmg.text.model.TextKey;
+import rotmg.ui.view.NotEnoughGoldDialog;
 
 import org.swiftsuspenders.Injector;
 

@@ -6,7 +6,7 @@
 			<Quantity>-1</Quantity>
 			<MaxPurchase>-1</MaxPurchase>
 			<Weight>0</Weight>
-			<BgURL>http://rotmg.kabamcdn.com/Super%20Ambrosia%20Pack.png</BgURL>
+			<BgURL></BgURL>
 			<EndDate>08/20/2014 23:59:00 GMT-0800</EndDate>
 			<Contents>{"Items":[{"Item":0xccc,"Count":10}]}</Contents>
 		</Package>
@@ -16,7 +16,7 @@
 			<Quantity>-1</Quantity>
 			<MaxPurchase>-1</MaxPurchase>
 			<Weight>0</Weight>
-			<BgURL>http://rotmg.kabamcdn.com/Big-Bag-of-Keys-Modal.png</BgURL>
+			<BgURL></BgURL>
 			<EndDate>08/20/2014 23:59:00 GMT-0800</EndDate>
 			<Contents>
 				{"Items":

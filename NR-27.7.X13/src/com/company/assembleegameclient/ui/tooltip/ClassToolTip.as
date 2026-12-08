@@ -15,12 +15,12 @@ import flash.display.BitmapData;
 import flash.filters.DropShadowFilter;
 import flash.geom.ColorTransform;
 
-import kabam.rotmg.assets.services.IconFactory;
-import kabam.rotmg.core.model.PlayerModel;
-import kabam.rotmg.text.model.TextKey;
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.AppendingLineBuilder;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.assets.services.IconFactory;
+import rotmg.core.model.PlayerModel;
+import rotmg.text.model.TextKey;
+import rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.stringBuilder.AppendingLineBuilder;
+import rotmg.text.view.stringBuilder.LineBuilder;
 
 public class ClassToolTip extends ToolTip {
 

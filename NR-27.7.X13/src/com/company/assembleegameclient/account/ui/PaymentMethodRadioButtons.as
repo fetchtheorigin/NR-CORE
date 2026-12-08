@@ -7,9 +7,9 @@ import flash.display.Sprite;
 import flash.events.Event;
 import flash.events.MouseEvent;
 
-import kabam.lib.ui.api.Layout;
-import kabam.lib.ui.impl.HorizontalLayout;
-import kabam.rotmg.ui.view.SignalWaiter;
+import rotmg.lib.ui.api.Layout;
+import rotmg.lib.ui.impl.HorizontalLayout;
+import rotmg.ui.view.SignalWaiter;
 
 public class PaymentMethodRadioButtons extends Sprite {
 

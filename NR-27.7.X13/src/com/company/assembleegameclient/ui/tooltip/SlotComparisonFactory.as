@@ -16,7 +16,7 @@ import com.company.assembleegameclient.ui.tooltip.slotcomparisons.SpellCompariso
 import com.company.assembleegameclient.ui.tooltip.slotcomparisons.TomeComparison;
 import com.company.assembleegameclient.ui.tooltip.slotcomparisons.TrapComparison;
 
-import kabam.rotmg.constants.ItemConstants;
+import rotmg.constants.ItemConstants;
 
 public class SlotComparisonFactory {
 

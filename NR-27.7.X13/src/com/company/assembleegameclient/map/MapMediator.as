@@ -1,6 +1,6 @@
 ﻿package com.company.assembleegameclient.map {
-import kabam.rotmg.game.view.components.QueuedStatusText;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.game.view.components.QueuedStatusText;
+import rotmg.text.view.stringBuilder.LineBuilder;
 
 import robotlegs.bender.bundles.mvcs.Mediator;
 

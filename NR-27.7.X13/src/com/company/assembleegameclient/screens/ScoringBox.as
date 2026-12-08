@@ -12,7 +12,7 @@ import flash.events.Event;
 import flash.geom.Rectangle;
 import flash.utils.getTimer;
 
-import kabam.rotmg.text.model.TextKey;
+import rotmg.text.model.TextKey;
 
 public class ScoringBox extends Sprite {
 

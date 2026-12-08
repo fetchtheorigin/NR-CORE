@@ -2,7 +2,7 @@
 import flash.events.Event;
 import flash.utils.ByteArray;
 
-import kabam.rotmg.servers.api.Server;
+import rotmg.servers.api.Server;
 
 public class ReconnectEvent extends Event {
 

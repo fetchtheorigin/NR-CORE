@@ -1,5 +1,5 @@
 ﻿package com.company.assembleegameclient.ui.menu {
-import kabam.rotmg.text.view.stringBuilder.StaticStringBuilder;
+import rotmg.text.view.stringBuilder.StaticStringBuilder;
 import com.company.assembleegameclient.util.TextureRedrawer;
 import com.company.util.CachingColorTransformer;
 import com.company.util.MoreColorUtil;
@@ -11,7 +11,7 @@ import flash.events.MouseEvent;
 import flash.filters.DropShadowFilter;
 import flash.geom.ColorTransform;
 
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.TextFieldDisplayConcrete;
 
 public class MenuOption extends Sprite {
 

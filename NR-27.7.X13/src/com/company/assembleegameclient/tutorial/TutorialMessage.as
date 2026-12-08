@@ -15,8 +15,8 @@ import flash.events.MouseEvent;
 import flash.geom.Rectangle;
 import flash.utils.getTimer;
 
-import kabam.rotmg.text.view.TextFieldDisplayConcrete;
-import kabam.rotmg.text.view.stringBuilder.LineBuilder;
+import rotmg.text.view.TextFieldDisplayConcrete;
+import rotmg.text.view.stringBuilder.LineBuilder;
 
 public class TutorialMessage extends Sprite {
 

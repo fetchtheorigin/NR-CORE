@@ -1,7 +1,7 @@
 ﻿package com.company.assembleegameclient.account.ui {
 import flash.events.MouseEvent;
 
-import kabam.rotmg.text.model.TextKey;
+import rotmg.text.model.TextKey;
 
 import org.osflash.signals.Signal;
 

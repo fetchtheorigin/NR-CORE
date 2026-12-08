@@ -2,7 +2,7 @@
 import com.company.assembleegameclient.game.GameSprite;
 import com.company.assembleegameclient.ui.panels.Panel;
 
-import kabam.rotmg.questrewards.view.QuestRewardsPanel;
+import rotmg.questrewards.view.QuestRewardsPanel;
 
 public class QuestRewards extends GameObject implements IInteractiveObject {
 
